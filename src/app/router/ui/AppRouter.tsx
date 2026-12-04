@@ -5,6 +5,7 @@ import {
   PREFIXED_LOCALES,
   extractPathLocale,
   resolveSupportedLocale,
+  stripLocalePrefix,
   useI18nStore,
   useTranslation,
 } from '@/shared/i18n'
@@ -15,12 +16,13 @@ import { AppShellRoute, BoardRouteSkeleton, CalendarRouteSkeleton } from './AppS
 import styles from './RouteErrorBoundary.module.css'
 
 type PageModule = { default: ComponentType }
-type PageId = 'calendar' | 'notFound'
 
 interface NetworkInformationLike {
   readonly saveData?: boolean
   readonly effectiveType?: string
 }
+
+const CALENDAR_ROUTE_PATH = /^\/calendar\/[^/]+\/?$/
 
 function isConstrainedConnection(): boolean {
   const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection
@@ -31,45 +33,44 @@ function isConstrainedConnection(): boolean {
   )
 }
 
-// Secondary page chunks are loaded from one place: React.lazy renders them and the idle prefetch warms them.
-const PAGE_LOADERS: Record<PageId, () => Promise<PageModule>> = {
-  calendar: () => import('@/pages/calendar').then((m) => ({ default: m.CalendarPage })),
-  notFound: () => import('@/pages/not-found').then((m) => ({ default: m.NotFoundPage })),
+const loadCalendarPage = (): Promise<PageModule> =>
+  import('@/pages/calendar').then((module) => ({ default: module.CalendarPage }))
+
+const CalendarPage = lazy(loadCalendarPage)
+const NotFoundPage = lazy(() => import('@/pages/not-found').then((module) => ({ default: module.NotFoundPage })))
+
+function isCalendarNavigationTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false
+
+  const link = target.closest<HTMLAnchorElement>('a[href]')
+  if (!link || link.origin !== window.location.origin) return false
+
+  return CALENDAR_ROUTE_PATH.test(stripLocalePrefix(link.pathname))
 }
 
-const CalendarPage = lazy(PAGE_LOADERS.calendar)
-const NotFoundPage = lazy(PAGE_LOADERS.notFound)
-
-function usePrefetchPages() {
+function usePrefetchCalendarOnIntent() {
   useEffect(() => {
     if (isConstrainedConnection()) {
       return undefined
     }
 
-    let cancelled = false
-    const run = () => {
-      if (cancelled) {
-        return
-      }
-      ;(Object.entries(PAGE_LOADERS) as [PageId, () => Promise<PageModule>][]).forEach(([page, load]) => {
-        void load().catch((error: unknown) => {
-          console.warn({ event: 'page-prefetch-failed', page, error })
-        })
+    let loadStarted = false
+    const prefetchCalendar = (event: Event) => {
+      if (loadStarted || !isCalendarNavigationTarget(event.target)) return
+
+      loadStarted = true
+      void loadCalendarPage().catch((error: unknown) => {
+        loadStarted = false
+        console.warn({ event: 'page-prefetch-failed', page: 'calendar', error })
       })
     }
 
-    if (typeof window.requestIdleCallback === 'function') {
-      const id = window.requestIdleCallback(run, { timeout: 4000 })
-      return () => {
-        cancelled = true
-        window.cancelIdleCallback(id)
-      }
-    }
+    document.addEventListener('pointerover', prefetchCalendar)
+    document.addEventListener('focusin', prefetchCalendar)
 
-    const timer = window.setTimeout(run, 2000)
     return () => {
-      cancelled = true
-      window.clearTimeout(timer)
+      document.removeEventListener('pointerover', prefetchCalendar)
+      document.removeEventListener('focusin', prefetchCalendar)
     }
   }, [])
 }
@@ -179,7 +180,7 @@ const router = createBrowserRouter([
 ])
 
 export function AppRouter() {
-  usePrefetchPages()
+  usePrefetchCalendarOnIntent()
 
   return <RouterProvider router={router} />
 }

@@ -1,7 +1,7 @@
 # Registro de decisiones (índice)
 
 GENERADO por tools/board desde `docs/registry/decisions/`. No editar a mano: se reescribe.
-board-fingerprint:40c37dcf23d3f53f — su contenido cambió por última vez el 2026-11-24.
+board-fingerprint:f393749576f6a1df — su contenido cambió por última vez el 2026-12-04.
 
 Cada decisión es un fichero `docs/registry/decisions/<identidad>.md` con su cabecera de campos y su
 texto; una cita `#<identidad>` resuelve abriendo ese fichero. Cómo se escribe una y cómo
@@ -21,13 +21,13 @@ estado, están en la página de su dominio.
 ## PROVISIONALES (0)
 
 
-## EL RESTO (15), SOLO CONTADAS
+## EL RESTO (17), SOLO CONTADAS
 
-CONFIRMADAS 15 · DESCARTADAS 0
+CONFIRMADAS 17 · DESCARTADAS 0
 
 ## Por dominio (5 índices)
 
-- `docs/registry/index/domain-interface.md` — La interfaz: tablero, calendario, ajustes y créditos: 10 decisiones, 0 lecciones
+- `docs/registry/index/domain-interface.md` — La interfaz: tablero, calendario, ajustes y créditos: 12 decisiones, 0 lecciones
 - `docs/registry/index/domain-localization.md` — Idiomas, rutas localizadas y shells HTML: 2 decisiones, 0 lecciones
 - `docs/registry/index/domain-contribution.md` — Contrato de contribución, idioma, commits y agentes: 2 decisiones, 2 lecciones
 - `docs/registry/index/domain-verification.md` — Puertas, pruebas y su medición: 1 decisiones, 4 lecciones

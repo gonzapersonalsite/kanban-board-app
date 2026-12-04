@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useLocation, useParams } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useKanbanStore } from '@/shared/api'
@@ -27,6 +27,8 @@ vi.mock('@dnd-kit/react/sortable', () => ({
 
 // What the board page throws while it renders, for the tests of the screen a failed route leaves.
 const boardPage = vi.hoisted(() => ({ failure: null as Error | null }))
+const lazyPageLoads = vi.hoisted(() => ({ calendar: 0, notFound: 0 }))
+const navigatorConnection = Object.getOwnPropertyDescriptor(navigator, 'connection')
 
 vi.mock('@/pages/home', () => ({
   HomePage: () => {
@@ -39,27 +41,54 @@ vi.mock('@/pages/home', () => ({
   },
 }))
 
-vi.mock('@/pages/calendar', () => ({
-  CalendarPage: () => {
+vi.mock('@/pages/calendar', () => {
+  const CalendarPage = () => {
     const location = useLocation()
     const params = useParams()
 
     return <div>{`Calendar Page:${location.pathname}:${params.boardId ?? ''}`}</div>
-  },
-}))
+  }
 
-vi.mock('@/pages/not-found', () => ({
-  NotFoundPage: () => <div>Not Found Page</div>,
-}))
+  return {
+    get CalendarPage() {
+      lazyPageLoads.calendar += 1
+      return CalendarPage
+    },
+  }
+})
+
+vi.mock('@/pages/not-found', () => {
+  return {
+    get NotFoundPage() {
+      lazyPageLoads.notFound += 1
+      return () => <div>Not Found Page</div>
+    },
+  }
+})
 
 vi.mock('@/widgets/header', () => ({
-  Header: () => <div>Persistent Header</div>,
+  Header: () => (
+    <>
+      <div>Persistent Header</div>
+      <a href="/de/calendar/board-1">
+        <span>Calendar navigation</span>
+      </a>
+    </>
+  ),
 }))
 
 describe('AppRouter', () => {
   afterEach(() => {
     vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+    if (navigatorConnection === undefined) {
+      Reflect.deleteProperty(navigator, 'connection')
+    } else {
+      Object.defineProperty(navigator, 'connection', navigatorConnection)
+    }
     boardPage.failure = null
+    lazyPageLoads.calendar = 0
+    lazyPageLoads.notFound = 0
     window.history.pushState({}, '', '/')
   })
 
@@ -259,9 +288,12 @@ describe('AppRouter', () => {
     expect(CalendarRouteSkeleton).toBeTypeOf('function')
   })
 
-  it('prefetches_lazy_route_chunks_when_the_browser_is_idle', async () => {
+  it('prefetches_only_the_calendar_route_when_its_link_gets_pointer_intent', async () => {
     vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
-    const requestIdleCallback = vi.fn<(callback: IdleRequestCallback) => number>().mockReturnValue(1)
+    const requestIdleCallback = vi.fn<(callback: IdleRequestCallback) => number>().mockImplementation((callback) => {
+      callback({ didTimeout: false, timeRemaining: () => 50 })
+      return 1
+    })
     const cancelIdleCallback = vi.fn()
     vi.stubGlobal('requestIdleCallback', requestIdleCallback)
     vi.stubGlobal('cancelIdleCallback', cancelIdleCallback)
@@ -275,14 +307,59 @@ describe('AppRouter', () => {
     await waitFor(() => {
       expect(screen.getByText(`Home Page:/board/${BOARD_MAIN_ID}:${BOARD_MAIN_ID}`)).toBeInTheDocument()
     })
-    expect(requestIdleCallback).toHaveBeenCalledTimes(1)
+    expect(requestIdleCallback).not.toHaveBeenCalled()
+    expect(lazyPageLoads).toEqual({ calendar: 0, notFound: 0 })
 
-    act(() => {
-      requestIdleCallback.mock.calls[0][0]({ didTimeout: false, timeRemaining: () => 50 })
+    fireEvent.pointerOver(screen.getByText('Calendar navigation'))
+
+    await waitFor(() => {
+      expect(lazyPageLoads.calendar).toBe(1)
     })
-
+    expect(lazyPageLoads.notFound).toBe(0)
     unmount()
-    expect(cancelIdleCallback).toHaveBeenCalledWith(1)
-    vi.unstubAllGlobals()
+  })
+
+  it('prefetches_the_calendar_route_when_its_link_gets_keyboard_focus', async () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
+    resetPersistedKanbanStore(useKanbanStore.setState)
+    window.history.pushState({}, '', `/board/${BOARD_MAIN_ID}`)
+    vi.resetModules()
+    const { AppRouter } = await import('./AppRouter')
+
+    render(<AppRouter />)
+
+    await waitFor(() => {
+      expect(screen.getByText(`Home Page:/board/${BOARD_MAIN_ID}:${BOARD_MAIN_ID}`)).toBeInTheDocument()
+    })
+    expect(lazyPageLoads).toEqual({ calendar: 0, notFound: 0 })
+
+    fireEvent.focusIn(screen.getByRole('link', { name: 'Calendar navigation' }))
+
+    await waitFor(() => {
+      expect(lazyPageLoads.calendar).toBe(1)
+    })
+    expect(lazyPageLoads.notFound).toBe(0)
+  })
+
+  it.each([
+    { condition: 'save_data', connection: { saveData: true } },
+    { condition: 'a_slow_2g_connection', connection: { effectiveType: '2g' } },
+  ])('does_not_prefetch_calendar_on_$condition', async ({ connection }) => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
+    Object.defineProperty(navigator, 'connection', { configurable: true, value: connection })
+    resetPersistedKanbanStore(useKanbanStore.setState)
+    window.history.pushState({}, '', `/board/${BOARD_MAIN_ID}`)
+    vi.resetModules()
+    const { AppRouter } = await import('./AppRouter')
+
+    const { unmount } = render(<AppRouter />)
+
+    await waitFor(() => {
+      expect(screen.getByText(`Home Page:/board/${BOARD_MAIN_ID}:${BOARD_MAIN_ID}`)).toBeInTheDocument()
+    })
+    fireEvent.pointerOver(screen.getByText('Calendar navigation'))
+
+    expect(lazyPageLoads).toEqual({ calendar: 0, notFound: 0 })
+    unmount()
   })
 })
