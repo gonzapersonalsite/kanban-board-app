@@ -23,6 +23,8 @@ al regenerar los derivados y el segundo ya no lo cambió. No se midieron
 solicitudes de producción: no se desplegó este cambio.
 
 **Pendiente.** El dueño revisó las refutaciones y confirmó las dos decisiones,
-con lo que F2 queda `DONE`. Las solicitudes CDN de producción no se midieron: el
-cambio no estaba desplegado al escribir esta entrega y el proyecto no lleva
-analítica instalada.
+con lo que F2 queda `DONE`. Tras el despliegue se comprobaron las cabeceras en
+producción con `curl -I`: `/robots.txt` y `/llms.txt` con `public, max-age=120`,
+`/assets/index-*.js` con un año inmutable y `/` con
+`public, max-age=0, must-revalidate`. Las solicitudes CDN de producción no se
+midieron: el proyecto no lleva analítica instalada.
