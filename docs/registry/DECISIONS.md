@@ -1,7 +1,7 @@
 # Registro de decisiones (índice)
 
 GENERADO por tools/board desde `docs/registry/decisions/`. No editar a mano: se reescribe.
-board-fingerprint:018531893fff06f3 — su contenido cambió por última vez el 2026-12-04.
+board-fingerprint:59f2baad700e8f55 — su contenido cambió por última vez el 2026-12-04.
 
 Cada decisión es un fichero `docs/registry/decisions/<identidad>.md` con su cabecera de campos y su
 texto; una cita `#<identidad>` resuelve abriendo ese fichero. Cómo se escribe una y cómo
@@ -19,13 +19,14 @@ estado, están en la página de su dominio.
 ## DEUDAS VIVAS (0)
 
 
-## PROVISIONALES (1)
+## PROVISIONALES (2)
 
 - `#robots-txt-skips-visitor-routes` — robots.txt pide a los rastreadores que se salten las direcciones por visitante (PROVISIONAL 2026-12-05) · none
+- `#short-browser-cache-for-agent-files` — Los archivos informativos y las imágenes usan una caché de navegador de un día (PROVISIONAL 2026-12-05) · none
 
-## EL RESTO (17), SOLO CONTADAS
+## EL RESTO (16), SOLO CONTADAS
 
-CONFIRMADAS 17 · DESCARTADAS 0
+CONFIRMADAS 16 · DESCARTADAS 0
 
 ## Por dominio (5 índices)
 

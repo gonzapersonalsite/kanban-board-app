@@ -16,8 +16,14 @@ const cacheControlFor = (source: string): string | undefined =>
     ?.headers.find((header) => header.key.toLowerCase() === 'cache-control')?.value
 
 describe('Vercel cache headers', () => {
-  it.each(['/robots.txt', '/sitemap.xml', '/llms.txt'])('sets_a_short_browser_cache_for_%s', (source) => {
-    expect(cacheControlFor(source)).toBe('public, max-age=120')
+  it.each(['/robots.txt', '/sitemap.xml', '/llms.txt'])('sets_a_longer_browser_cache_for_%s', (source) => {
+    expect(cacheControlFor(source)).toBe('public, max-age=86400, stale-while-revalidate=86400')
+  })
+
+  it('sets_a_longer_browser_cache_for_images_and_icons', () => {
+    expect(cacheControlFor('/(.*\\.(ico|svg|png|jpg|jpeg|webp))')).toBe(
+      'public, max-age=86400, stale-while-revalidate=86400',
+    )
   })
 
   it.each(['/index.html', '/(en|de)/index.html'])('keeps_html_shells_revalidating_for_%s', (source) => {

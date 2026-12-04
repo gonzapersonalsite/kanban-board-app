@@ -1,7 +1,7 @@
 # La interfaz: tablero, calendario, ajustes y créditos (índice)
 
 GENERADO por tools/board desde `docs/registry/decisions/` y `docs/registry/lessons/`. No editar a mano: se reescribe.
-board-fingerprint:9f9f3f1fe24a6436 — su contenido cambió por última vez el 2026-12-04.
+board-fingerprint:217fccc91cbd3035 — su contenido cambió por última vez el 2026-12-04.
 
 Cada decisión y cada lección del dominio `interface`, por identidad; todas rigen hoy. Antes de tocar este
 sistema se consulta esta página. El índice principal es `docs/registry/DECISIONS.md`.
@@ -11,14 +11,14 @@ sistema se consulta esta página. El índice principal es `docs/registry/DECISIO
 - `#cdn-request-volume-lacks-source-attribution` — Reflectionbot aparece en las solicitudes CDN de Kanban, sin peso mensual medido (OPEN 2026-12-05) · none
 - `#choices-of-look-wait-for-the-visual-redesign` — Las elecciones de aspecto esperan al rediseño visual (POSTPONED 2026-11-24) · none
 
-## PROVISIONALES (1)
+## PROVISIONALES (2)
 
 - `#robots-txt-skips-visitor-routes` — robots.txt pide a los rastreadores que se salten las direcciones por visitante (PROVISIONAL 2026-12-05) · none
+- `#short-browser-cache-for-agent-files` — Los archivos informativos y las imágenes usan una caché de navegador de un día (PROVISIONAL 2026-12-05) · none
 
-## CONFIRMADAS (11)
+## CONFIRMADAS (10)
 
 - `#calendar-prefetch-on-navigation-intent` — Calendar se precarga solo ante intención de navegar (CONFIRMED 2026-12-04) · F2
-- `#short-browser-cache-for-agent-files` — Los archivos informativos usan una caché de navegador de 120 segundos (CONFIRMED 2026-12-04) · F2
 - `#a-dialog-gives-the-focus-back-to-whoever-opened-it` — Un diálogo devuelve el foco a quien lo abrió, se cierre como se cierre (CONFIRMED 2026-11-24) · none
 - `#a-due-date-is-a-day-of-the-calendar` — Una fecha de vencimiento es un día del calendario escrito AAAA-MM-DD, y lo que no lo es no entra (CONFIRMED 2026-11-24) · none
 - `#calendar-loses-a-day-column-on-a-narrow-screen-with-large-text` — El mes del calendario no encoge por debajo de su contenido, y se desplaza dentro de su caja cuando no cabe (CONFIRMED 2026-11-24) · none
