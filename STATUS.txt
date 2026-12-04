@@ -1,19 +1,16 @@
 ESTADO DEL PROYECTO
 GENERADO por tools/board desde el repositorio. No editar a mano: se reescribe.
-board-fingerprint:b7924e643f6c7773 — su contenido cambió por última vez el 2026-12-04.
+board-fingerprint:83bb0fc925c9c7c4 — su contenido cambió por última vez el 2026-12-04.
 Esto es un resumen derivado. Manda el documento o el registro, no este fichero.
 ------------------------------------------------------------------------------
 PUERTAS      9 de 9 en verde (sin cambios desde 2026-12-04)
-ORDEN F      F0 ✔ > F1 ✔ > F2 (en curso)
+ORDEN F      F0 ✔ > F1 ✔ > F2 ✔
 ORDEN H      H0 ✔ > H1 ✔
-
-EN CURSO — F2: Reducir solicitudes CDN sin sacrificar la navegación
 
 FRENTES ABIERTOS  1 vivos (0 registros salieron por docs/registry/retired.txt)
   Cada frente es una decision abierta; la fase es la que su registro declara. La
   lista entera, en el indice de decisiones (seccion ABIERTAS).
-  DE LA FASE EN CURSO (0) — lo que arrastra de verdad:
-  DEL RESTO, POR FASE (0): ninguno
+  POR FASE (0):
   SIN FASE PENDIENTE (1) — su registro dice `none`, o solo nombra fases ya hechas:
     · Las elecciones de aspecto esperan al rediseño visual
 

@@ -11,7 +11,7 @@ por identidad).
 - **El orden de trabajo, en una línea.** Los números son IDENTIDAD, no
   secuencia; aquí solo entran fases con número:
 
-  **F0 ✔ → F1 ✔ → F2 (IN PROGRESS)**
+  **F0 ✔ → F1 ✔ → F2 ✔**
 
   Esta línea es la única que enuncia la secuencia y lleva el cursor: en negrita,
   las fases unidas por `→` (o por `·`, que separa igual), y nada que no sea una
@@ -53,13 +53,6 @@ por identidad).
 
 - Cuerpo y entregas archivados en `archive/ROADMAP.md`.
 
-## F2 — Reducir solicitudes CDN sin sacrificar la navegación (IN PROGRESS)
+## F2 — Reducir solicitudes CDN sin sacrificar la navegación (DONE)
 
-- **F2.1 — Precarga por intención y caché breve de archivos informativos — DONE.**
-  Calendar se precarga al recibir intención de navegación, Not Found queda bajo
-  demanda y los archivos de agentes aceptan una caché de navegador de 120
-  segundos (`#calendar-prefetch-on-navigation-intent`,
-  `#short-browser-cache-for-agent-files`,
-  `#2026-12-04-cdn-request-optimization`).
-- **Sigue siendo del dueño:** revisar las refutaciones de ambas decisiones con
-  el diff y confirmarlas o descartarlas antes de cerrar F2.
+- Cuerpo y entregas archivados en `archive/ROADMAP.md`.

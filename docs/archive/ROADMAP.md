@@ -33,3 +33,12 @@ marcador y la lápida que apunta aquí. Solo crece por el final.
   Graph, `canonical`, `hreflang` (`es`, `en`, `de`, `x-default`) y sitemap.xml
   (`#localized-spanish-routes-and-shells`,
   `#2026-10-20-localized-spanish-routes-and-shells`).
+
+## F2 — Reducir solicitudes CDN sin sacrificar la navegación (DONE)
+
+- **F2.1 — Precarga por intención y caché breve de archivos informativos — DONE.**
+  Calendar se precarga al recibir intención de navegación, Not Found queda bajo
+  demanda y los archivos de agentes aceptan una caché de navegador de 120
+  segundos (`#calendar-prefetch-on-navigation-intent`,
+  `#short-browser-cache-for-agent-files`,
+  `#2026-12-04-cdn-request-optimization`).

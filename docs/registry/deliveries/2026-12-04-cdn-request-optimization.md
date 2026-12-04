@@ -22,6 +22,7 @@ suite del tablero con 830 comprobaciones. El primer corrido cambió el veredicto
 al regenerar los derivados y el segundo ya no lo cambió. No se midieron
 solicitudes de producción: no se desplegó este cambio.
 
-**Pendiente.** El dueño revisa las refutaciones antes de confirmar o descartar
-las decisiones. La siguiente parte de F2 contrasta cabeceras y telemetría
-disponible tras un despliegue autorizado.
+**Pendiente.** El dueño revisó las refutaciones y confirmó las dos decisiones,
+con lo que F2 queda `DONE`. Las solicitudes CDN de producción no se midieron: el
+cambio no estaba desplegado al escribir esta entrega y el proyecto no lleva
+analítica instalada.
