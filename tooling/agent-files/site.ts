@@ -61,6 +61,13 @@ export const REPOSITORY_URL = 'https://github.com/gonzapersonalsite/kanban-board
 // The localized entry routes; the board and calendar addresses name the boards each visitor keeps in their own browser.
 export const ROUTES: readonly string[] = SHELL_LOCALES.map((shell) => shell.path)
 
+// The board and calendar views name the boards each visitor keeps in their own browser: they carry
+// no public content, so robots.txt asks crawlers to skip each of their addresses instead of
+// fetching them. Each localized entry route keeps its own board and calendar addresses.
+export const VISITOR_ROUTES: readonly string[] = SHELL_LOCALES.flatMap((shell) =>
+  ['board', 'calendar'].map((view) => `${shell.path === '/' ? '' : shell.path}/${view}`),
+)
+
 export const DOCUMENTS: readonly (readonly [string, string])[] = [
   ['README.md', 'features, stack and how to run it.'],
   ['docs/ARCHITECTURE.md', 'the Feature-Sliced Design rules of the code and what enforces each one.'],

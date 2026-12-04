@@ -1,17 +1,18 @@
 ESTADO DEL PROYECTO
 GENERADO por tools/board desde el repositorio. No editar a mano: se reescribe.
-board-fingerprint:83bb0fc925c9c7c4 — su contenido cambió por última vez el 2026-12-04.
+board-fingerprint:5fbc28066bded72b — su contenido cambió por última vez el 2026-12-04.
 Esto es un resumen derivado. Manda el documento o el registro, no este fichero.
 ------------------------------------------------------------------------------
 PUERTAS      9 de 9 en verde (sin cambios desde 2026-12-04)
 ORDEN F      F0 ✔ > F1 ✔ > F2 ✔
 ORDEN H      H0 ✔ > H1 ✔
 
-FRENTES ABIERTOS  1 vivos (0 registros salieron por docs/registry/retired.txt)
+FRENTES ABIERTOS  2 vivos (0 registros salieron por docs/registry/retired.txt)
   Cada frente es una decision abierta; la fase es la que su registro declara. La
   lista entera, en el indice de decisiones (seccion ABIERTAS).
   POR FASE (0):
-  SIN FASE PENDIENTE (1) — su registro dice `none`, o solo nombra fases ya hechas:
+  SIN FASE PENDIENTE (2) — su registro dice `none`, o solo nombra fases ya hechas:
+    · Reflectionbot aparece en las solicitudes CDN de Kanban, sin peso mensual medido
     · Las elecciones de aspecto esperan al rediseño visual
 
 DEUDAS       0 vivas, 0 pagadas

@@ -1,7 +1,7 @@
 # Notas de desarrollo (índice)
 
 GENERADO por tools/board desde `docs/registry/deliveries/` y `docs/registry/lessons/`. No editar a mano: se reescribe.
-board-fingerprint:084993bad5578353 — su contenido cambió por última vez el 2026-12-04.
+board-fingerprint:c10e76ffca2b1e0c — su contenido cambió por última vez el 2026-12-04.
 
 Cada entrega es un fichero `docs/registry/deliveries/<fecha>-<tema>.md` con lo que se hizo, cómo se
 verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<identidad>.md` y se cita como
@@ -9,8 +9,10 @@ verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<ide
 entregas dicen cómo llegó a estar así. Aquí van las más recientes de cada clase; todas,
 mes a mes, en su índice del mes.
 
-## Entregas (17; aquí las 17 más recientes)
+## Entregas (19; aquí las 19 más recientes)
 
+- 2026-12-05 `#2026-12-05-cdn-request-source-investigation` CDN Requests identifica solicitudes de Reflectionbot en Kanban
+- 2026-12-05 `#2026-12-05-robots-txt-skips-visitor-routes` robots.txt pide no rastrear las direcciones por visitante
 - 2026-12-04 `#2026-12-04-cdn-request-optimization` Se reducen las solicitudes CDN innecesarias de Kanban Board
 - 2026-11-26 `#2026-11-26-scaffold-out-of-github-language-statistics` El andamio sale de las estadísticas de lenguaje de GitHub
 - 2026-11-24 `#2026-11-24-design-guide-and-reader-conditions` Guía de diseño del producto y la interfaz bajo las condiciones de quien la lee
@@ -41,7 +43,7 @@ mes a mes, en su índice del mes.
 
 ## Por mes (4 índices)
 
-- `docs/registry/index/notes-2026-12.md` — 2026-12: 1 entregas, 0 lecciones
+- `docs/registry/index/notes-2026-12.md` — 2026-12: 3 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-11.md` — 2026-11: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-10.md` — 2026-10: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-09.md` — 2026-09: 0 entregas, 7 lecciones

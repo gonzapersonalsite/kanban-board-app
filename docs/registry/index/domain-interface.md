@@ -1,14 +1,19 @@
 # La interfaz: tablero, calendario, ajustes y créditos (índice)
 
 GENERADO por tools/board desde `docs/registry/decisions/` y `docs/registry/lessons/`. No editar a mano: se reescribe.
-board-fingerprint:8dffd0c70606ad0c — su contenido cambió por última vez el 2026-12-04.
+board-fingerprint:9f9f3f1fe24a6436 — su contenido cambió por última vez el 2026-12-04.
 
 Cada decisión y cada lección del dominio `interface`, por identidad; todas rigen hoy. Antes de tocar este
 sistema se consulta esta página. El índice principal es `docs/registry/DECISIONS.md`.
 
-## ABIERTAS (1)
+## ABIERTAS (2)
 
+- `#cdn-request-volume-lacks-source-attribution` — Reflectionbot aparece en las solicitudes CDN de Kanban, sin peso mensual medido (OPEN 2026-12-05) · none
 - `#choices-of-look-wait-for-the-visual-redesign` — Las elecciones de aspecto esperan al rediseño visual (POSTPONED 2026-11-24) · none
+
+## PROVISIONALES (1)
+
+- `#robots-txt-skips-visitor-routes` — robots.txt pide a los rastreadores que se salten las direcciones por visitante (PROVISIONAL 2026-12-05) · none
 
 ## CONFIRMADAS (11)
 

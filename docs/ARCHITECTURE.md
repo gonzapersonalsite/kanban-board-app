@@ -240,7 +240,8 @@ Convención; el lint solo impide que una capa use lo que tiene encima.
 - **Lo que ven los crawlers y los agentes sale del build, con una sola
   fuente.** `tooling/agent-files/site.ts` nombra la dirección del sitio, sus
   textos por idioma (`es` en la ruta raíz, `en` en `/en` y `de` en `/de`), el
-  repositorio y las rutas del sitemap, e `index.html` la portada por su ruta,
+  repositorio, las rutas del sitemap y las direcciones por visitante que
+  robots.txt pide no rastrear, e `index.html` la portada por su ruta,
   con su tipo, su tamaño y su texto alternativo; el plugin cableado en
   `vite.config.ts` reescribe en el build el título, la descripción, el idioma
   y las direcciones absolutas de `index.html`, emite los shells localizados

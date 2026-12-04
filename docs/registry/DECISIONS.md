@@ -1,7 +1,7 @@
 # Registro de decisiones (índice)
 
 GENERADO por tools/board desde `docs/registry/decisions/`. No editar a mano: se reescribe.
-board-fingerprint:f393749576f6a1df — su contenido cambió por última vez el 2026-12-04.
+board-fingerprint:018531893fff06f3 — su contenido cambió por última vez el 2026-12-04.
 
 Cada decisión es un fichero `docs/registry/decisions/<identidad>.md` con su cabecera de campos y su
 texto; una cita `#<identidad>` resuelve abriendo ese fichero. Cómo se escribe una y cómo
@@ -11,15 +11,17 @@ del árbol gobiernan hoy: la que deja de gobernar sale y deja su línea en `docs
 Aquí van enteras las que piden trabajo; el resto solo se cuenta. Todas, sea cual sea su
 estado, están en la página de su dominio.
 
-## ABIERTAS (1)
+## ABIERTAS (2)
 
+- `#cdn-request-volume-lacks-source-attribution` — Reflectionbot aparece en las solicitudes CDN de Kanban, sin peso mensual medido (OPEN 2026-12-05) · none
 - `#choices-of-look-wait-for-the-visual-redesign` — Las elecciones de aspecto esperan al rediseño visual (POSTPONED 2026-11-24) · none
 
 ## DEUDAS VIVAS (0)
 
 
-## PROVISIONALES (0)
+## PROVISIONALES (1)
 
+- `#robots-txt-skips-visitor-routes` — robots.txt pide a los rastreadores que se salten las direcciones por visitante (PROVISIONAL 2026-12-05) · none
 
 ## EL RESTO (17), SOLO CONTADAS
 
@@ -27,7 +29,7 @@ CONFIRMADAS 17 · DESCARTADAS 0
 
 ## Por dominio (5 índices)
 
-- `docs/registry/index/domain-interface.md` — La interfaz: tablero, calendario, ajustes y créditos: 12 decisiones, 0 lecciones
+- `docs/registry/index/domain-interface.md` — La interfaz: tablero, calendario, ajustes y créditos: 14 decisiones, 0 lecciones
 - `docs/registry/index/domain-localization.md` — Idiomas, rutas localizadas y shells HTML: 2 decisiones, 0 lecciones
 - `docs/registry/index/domain-contribution.md` — Contrato de contribución, idioma, commits y agentes: 2 decisiones, 2 lecciones
 - `docs/registry/index/domain-verification.md` — Puertas, pruebas y su medición: 1 decisiones, 4 lecciones

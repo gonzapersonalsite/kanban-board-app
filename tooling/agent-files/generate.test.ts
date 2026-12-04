@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildAgentFiles } from './generate.ts'
-import { absoluteUrl, DOCUMENTS, REPOSITORY_URL, ROUTES, SITE_DESCRIPTION, SITE_NAME } from './site.ts'
+import { absoluteUrl, DOCUMENTS, REPOSITORY_URL, ROUTES, SITE_DESCRIPTION, SITE_NAME, VISITOR_ROUTES } from './site.ts'
 import { buildSitemap } from './sitemap.ts'
 
 const ROOT = join(import.meta.dirname, '..', '..')
@@ -23,13 +23,14 @@ describe('buildAgentFiles', () => {
     expect(files.every((file) => file.contentType.endsWith('; charset=utf-8'))).toBe(true)
   })
 
-  it('does_point_robots_txt_at_the_sitemap_when_crawling_is_allowed', () => {
+  it('does_keep_the_public_routes_allowed_and_ask_crawlers_to_skip_the_visitor_routes_when_robots_txt_is_built', () => {
     const robots = sourceOf('/robots.txt')
 
     const lines = robots.split('\n')
 
     expect(lines).toContain('User-agent: *')
     expect(lines).toContain('Allow: /')
+    expect(lines).toEqual(expect.arrayContaining(VISITOR_ROUTES.map((route) => `Disallow: ${route}/`)))
     expect(lines).toContain(`Sitemap: ${absoluteUrl('/sitemap.xml')}`)
   })
 
