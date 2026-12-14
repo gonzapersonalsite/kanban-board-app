@@ -1,10 +1,9 @@
 ---
 title: Los archivos informativos y las imágenes usan una caché de navegador de un día
-state: provisional
-date: 2026-12-05
+state: confirmed
+date: 2026-12-14
 domain: interface
 phase: none
-criterion: Se revisa cuando el dueño la confirme y, tras el despliegue, se compruebe con curl -I la caché de un día en robots.txt, sitemap.xml, llms.txt y las imágenes.
 ---
 **Los archivos informativos y las imágenes usan una caché de navegador de un
 día.** robots.txt, sitemap.xml y llms.txt, y las imágenes e iconos con
