@@ -46,7 +46,7 @@
       ]
     },
     {
-      "source": "/(.*\\.(ico|svg|png|jpg|jpeg|webp))",
+      "source": "/(.*)\\.(ico|svg|png|jpg|jpeg|webp)",
       "headers": [
         {
           "key": "Cache-Control",
