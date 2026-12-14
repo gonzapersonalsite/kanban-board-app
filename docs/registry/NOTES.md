@@ -1,7 +1,7 @@
 # Notas de desarrollo (índice)
 
 GENERADO por tools/board desde `docs/registry/deliveries/` y `docs/registry/lessons/`. No editar a mano: se reescribe.
-board-fingerprint:a986114b0be23956 — su contenido cambió por última vez el 2026-12-14.
+board-fingerprint:7c8cfc1586eb2d76 — su contenido cambió por última vez el 2026-12-14.
 
 Cada entrega es un fichero `docs/registry/deliveries/<fecha>-<tema>.md` con lo que se hizo, cómo se
 verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<identidad>.md` y se cita como
@@ -9,8 +9,9 @@ verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<ide
 entregas dicen cómo llegó a estar así. Aquí van las más recientes de cada clase; todas,
 mes a mes, en su índice del mes.
 
-## Entregas (21; aquí las 20 más recientes)
+## Entregas (22; aquí las 20 más recientes)
 
+- 2026-12-14 `#2026-12-14-node-types-aligned-with-the-node-24-runtime` Los tipos de Node vuelven a los del Node 24 que ejecuta el proyecto
 - 2026-12-14 `#2026-12-14-scaffold-upgrade-to-0-9-0` Actualización a agentic-scaffold 0.9.0, con los shells por idioma como opciones del plugin
 - 2026-12-05 `#2026-12-05-cdn-request-source-investigation` CDN Requests identifica solicitudes de Reflectionbot en Kanban
 - 2026-12-05 `#2026-12-05-longer-browser-cache-for-static-files` Se alarga la caché de navegador de los ficheros estáticos
@@ -30,7 +31,6 @@ mes a mes, en su índice del mes.
 - 2026-10-24 `#2026-10-24-specific-security-exceptions` Reconciliación de la precedencia con la autoridad del dueño
 - 2026-10-23 `#2026-10-23-split-dnd-vendor-chunk` Separar dnd-kit en su propio chunk de vendor
 - 2026-10-20 `#2026-10-20-localized-spanish-routes-and-shells` Español por defecto en la raíz y rutas y shells estáticos en /en y /de
-- 2026-10-19 `#2026-10-19-scaffold-upgrade-to-0-3-3` Actualización a agentic-scaffold 0.3.3, con las piezas en conflicto conciliadas
 
 ## Lecciones (7; aquí las 7 más recientes)
 
@@ -44,7 +44,7 @@ mes a mes, en su índice del mes.
 
 ## Por mes (4 índices)
 
-- `docs/registry/index/notes-2026-12.md` — 2026-12: 5 entregas, 0 lecciones
+- `docs/registry/index/notes-2026-12.md` — 2026-12: 6 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-11.md` — 2026-11: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-10.md` — 2026-10: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-09.md` — 2026-09: 0 entregas, 7 lecciones
