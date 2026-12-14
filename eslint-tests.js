@@ -1,6 +1,6 @@
 // What keeps every test running, held by rules of this repository: a test is a file Vitest runs, and
 // none of its cases is switched off through its options object. They are rules of their own, not
-// no-restricted-syntax selectors, because a later block of eslint.config.js that gives
+// no-restricted-syntax selectors, because a later block of the lint's configuration that gives
 // no-restricted-syntax its own options replaces every option an earlier one gave it.
 
 // The functions Vitest declares a test or a suite with, called by these names: bare, through a modifier
@@ -82,7 +82,7 @@ const noStrayFile = {
       story:
         "Nothing in the product runs a story, and fsd-lint's default list would take it for a test: the product has no Storybook until eslint.config.js and vite.config.ts decide it.",
       outsideVitest:
-        'No project of vite.config.ts runs a test here, so its cases never run: move it where one looks, or add a project for it in vite.config.ts and its include to VITEST_TESTS of eslint.config.js.',
+        'No project of vite.config.ts runs a test here, so its cases never run: move it where one looks, or add a project for it in vite.config.ts and its include to the tests eslint.config.js declares to the lint (extraVitestTests of createFsdConfig).',
     },
   },
   create(context) {

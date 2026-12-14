@@ -38,8 +38,8 @@
 # pending   : '<id> | <path> | <what>': what an applied upgrade left to do by
 #             hand, in every plan until `upgrade.py --done <path>`.
 
-component layer:react-vite | 2e152c68bbbbc6bb6615e2928663aeccf6dcab15 | -
-file layer:react-vite | .agents/skills/react-fsd-maintainer/SKILL.md | 40b101df588f8632c13073a5000de07be5c1e463ca7debdfe6244d41043287a8
+component layer:react-vite | 4bf048d0f2a2696c95a9278069a9ecda41a068fd | -
+file layer:react-vite | .agents/skills/react-fsd-maintainer/SKILL.md | 7cb95266e68f909b1bb059845fe114200d15208f7336470ce6690f46419c2d5b
 item layer:react-vite | tools/board/documents.txt | document | - | 05e1d7309f9c1a39ca140a0a9aeaa8ffdb57018014a252a7eb7651873d7477f4
 item layer:react-vite | tools/board/documents.txt | document | - | 07df23320c3b7c7f9b854594bfb1621e3fefa79238f9d8e7ebaaf45306849898
 item layer:react-vite | tools/board/documents.txt | document | - | 36d605d0f13340fff6ba755fa1d903953f9e81258582c314510b60c40eb48da2
@@ -63,29 +63,23 @@ item layer:react-vite | .gitignore | ignore | - | 887f42eeae4276a8ba8ed3e14ec656
 item layer:react-vite | .gitignore | ignore | - | f1a9a09b226cf8e98a4286200c5d9ebd5c28924707ac3317947f8ecf06ab167b
 item layer:react-vite | AGENTS.md | skill | - | bb28bd982e9aace3172c57e39bb4fe46a147a970f10b80aa9b82db0dcf4dfb98
 
-component stack:react-fsd | 2e152c68bbbbc6bb6615e2928663aeccf6dcab15 | project=kanban-board-app
-file stack:react-fsd | .dockerignore | 3938ba708be745344d0092ca1dd4eb88d315837e19455601e121af8dea0c9864
-file stack:react-fsd | Dockerfile | 81440479b57ec57f79413507392c6afd0fedc4522b825736cb3f7fdc83f4195e
-file stack:react-fsd | compose.yaml | 3defdfa80e93b3c65ab7e7d74c97657db2dc46eb2a08f105f2b330d202b8d5e8
-file stack:react-fsd | docs/ARCHITECTURE.md | 654535db78a84c79ec1e1accaf2234d09f61f9e6c1ad0b075485300876c88c23
+component stack:react-fsd | 4bf048d0f2a2696c95a9278069a9ecda41a068fd | project=kanban-board-app
 file stack:react-fsd | eslint-fsd-gaps.js | 6dd65ffed2260e2e23397314ccbbc0aec9488b268bcd4157da2103c017dad866
-file stack:react-fsd | eslint-tests.js | 038eecc2d66babdf271b7dc52a2b5970c394c037567d6ebdf4670fea0918edc4
-file stack:react-fsd | eslint.config.js | 53e528cde4ab52eec0b5646aba47981bcba23076fe2c1e91974c8ae04191ad38
+file stack:react-fsd | eslint-fsd-preset.d.ts | fb25fc3634a708921b5df522374db5d9a99aa247c9720c0a9b61cbd73eda8b90
+file stack:react-fsd | eslint-fsd-preset.js | 0502789d264621d378ab62c8807471230249ec9f1c57c69596ce151a481808c4
+file stack:react-fsd | eslint-tests.js | 0a52d2e469ce9dffef22283f2bae099e4059c18a542b93a14dbb297e2ff5fea9
 file stack:react-fsd | eslint.config.test.ts | kept
-file stack:react-fsd | src/shared/api/httpClient.test.ts | kept
-file stack:react-fsd | src/shared/api/httpClient.ts | kept
 file stack:react-fsd | tooling/agent-files/generate.test.ts | 2448375c56772d146ebddf51c296ec29476188c90e02f394957aec96acadc6b2
 file stack:react-fsd | tooling/agent-files/generate.ts | b03cc0de604d5237309ca09123d2d481e6800167dd9df161e6d21409f219e261
 file stack:react-fsd | tooling/agent-files/llmsTxt.ts | e2459eae0d411310aa3ba832456cae3680c91eec79c398ca89c804c8bc3501ad
 file stack:react-fsd | tooling/agent-files/robotsTxt.ts | 1a1dbc208690beab70ad471319836a35d5d918aaa3574125fe6a4c9cf7a83257
-file stack:react-fsd | tooling/agent-files/shell.test.ts | 81a2f3bf40e7d68563accb92e17e76039dbb54a4d64b3d8a11dda7881dbb64c4
-file stack:react-fsd | tooling/agent-files/shell.ts | 414b8b901b8656d7c36230650025c6408bb09b8d19ffffc1517a4ba3de242972
+file stack:react-fsd | tooling/agent-files/shell.test.ts | 7d5a7eeda167e56037086ce8b3e95a7d42fa935979a4a856f6166250256fb5a8
+file stack:react-fsd | tooling/agent-files/shell.ts | ea43c62c82bfda8879ad1f7a008d8371a2bc7f63d26c565f83cc9b080e4ced97
 file stack:react-fsd | tooling/agent-files/sitemap.ts | 95ea04cbe7d8fa897c9ec96055c95f66a93475db745f12692386d4c6fcdbea59
-file stack:react-fsd | tooling/agent-files/vitePlugin.test.ts | c8b0c890697d7e230f9889ed2b48baad18de881d29b74813829a7743417f00a9
-file stack:react-fsd | tooling/agent-files/vitePlugin.ts | 4a40898eb16b5e1a80a658a1c6af9c53993858110ba49b8a6d49d3aab397367b
+file stack:react-fsd | tooling/agent-files/vitePlugin.test.ts | 8d18b34b579adff36ef749eac14e88229c0d62d8aa4d1b2d5789e6bc29696af4
+file stack:react-fsd | tooling/agent-files/vitePlugin.ts | 8febd308c22582fe60190025f9666fd6831660c7a9327d4db78d064bab8aac76
 file stack:react-fsd | tools/install-pnpm.py | a865a608f5d1aa30a02e837be2819a653e45fd11712433fb71950b5b864c69d7
-file stack:react-fsd | tools/react.sh | f08b0b8cb0835499d9ed92d311d52f0ea170eea19c4dd064098ee3c23d2ac7e6
+file stack:react-fsd | tools/react.sh | c6561dff955c096b7b0c874ee04df511d933f9ab0f00cef0fcd79c833b2eecad
 file stack:react-fsd | tools/stack.txt | 7d98b4ee10be01009a55bce0ebf35540a8beb662c93e65b68989f205809a8924
-file stack:react-fsd | vitest.setup.ts | kept
 
-applied 43ae5a774e1420c0357ecd2cb9c405b67f66e416
+applied 4bf048d0f2a2696c95a9278069a9ecda41a068fd

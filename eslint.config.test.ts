@@ -1151,7 +1151,7 @@ describe('every test is where Vitest runs it', () => {
 
     const stray = messages.find((message) => message.ruleId === 'tests/no-stray-file')
     expect(stray?.message).toContain('a project for it in vite.config.ts')
-    expect(stray?.message).toContain('VITEST_TESTS of eslint.config.js')
+    expect(stray?.message).toContain('the tests eslint.config.js declares to the lint')
   })
 
   it('holds_the_rules_of_the_layers_over_a_story_which_the_default_list_of_fsd_lint_would_take_for_a_test', async () => {
