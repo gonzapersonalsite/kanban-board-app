@@ -1,7 +1,7 @@
 # Notas de desarrollo (índice)
 
 GENERADO por tools/board desde `docs/registry/deliveries/` y `docs/registry/lessons/`. No editar a mano: se reescribe.
-board-fingerprint:e180e9444f908d72 — su contenido cambió por última vez el 2026-12-14.
+board-fingerprint:2e07ca2fbb896b03 — su contenido cambió por última vez el 2026-12-14.
 
 Cada entrega es un fichero `docs/registry/deliveries/<fecha>-<tema>.md` con lo que se hizo, cómo se
 verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<identidad>.md` y se cita como
@@ -9,8 +9,9 @@ verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<ide
 entregas dicen cómo llegó a estar así. Aquí van las más recientes de cada clase; todas,
 mes a mes, en su índice del mes.
 
-## Entregas (23; aquí las 20 más recientes)
+## Entregas (24; aquí las 20 más recientes)
 
+- 2026-12-14 `#2026-12-14-coverage-provider-aligned-with-vitest` El proveedor de cobertura vuelve a la versión de Vitest
 - 2026-12-14 `#2026-12-14-node-types-aligned-with-the-node-24-runtime` Los tipos de Node vuelven a los del Node 24 que ejecuta el proyecto
 - 2026-12-14 `#2026-12-14-scaffold-upgrade-to-0-9-0` Actualización a agentic-scaffold 0.9.0, con los shells por idioma como opciones del plugin
 - 2026-12-14 `#2026-12-14-vercel-reads-the-image-cache-route` La ruta de la caché de imágenes se escribe en la sintaxis que Vercel lee
@@ -30,7 +31,6 @@ mes a mes, en su índice del mes.
 - 2026-10-27 `#2026-10-27-public-role-in-agent-files` El llms.txt presenta al autor con su puesto público
 - 2026-10-24 `#2026-10-24-credits-in-settings-and-404` Créditos de autoría en Ajustes y en el footer de la 404
 - 2026-10-24 `#2026-10-24-specific-security-exceptions` Reconciliación de la precedencia con la autoridad del dueño
-- 2026-10-23 `#2026-10-23-split-dnd-vendor-chunk` Separar dnd-kit en su propio chunk de vendor
 
 ## Lecciones (8; aquí las 8 más recientes)
 
@@ -45,7 +45,7 @@ mes a mes, en su índice del mes.
 
 ## Por mes (4 índices)
 
-- `docs/registry/index/notes-2026-12.md` — 2026-12: 7 entregas, 1 lecciones
+- `docs/registry/index/notes-2026-12.md` — 2026-12: 8 entregas, 1 lecciones
 - `docs/registry/index/notes-2026-11.md` — 2026-11: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-10.md` — 2026-10: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-09.md` — 2026-09: 0 entregas, 7 lecciones
