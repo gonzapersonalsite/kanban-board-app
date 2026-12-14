@@ -71,7 +71,7 @@ file stack:react-fsd | docs/ARCHITECTURE.md | 654535db78a84c79ec1e1accaf2234d09f
 file stack:react-fsd | eslint-fsd-gaps.js | 6dd65ffed2260e2e23397314ccbbc0aec9488b268bcd4157da2103c017dad866
 file stack:react-fsd | eslint-tests.js | 038eecc2d66babdf271b7dc52a2b5970c394c037567d6ebdf4670fea0918edc4
 file stack:react-fsd | eslint.config.js | 53e528cde4ab52eec0b5646aba47981bcba23076fe2c1e91974c8ae04191ad38
-file stack:react-fsd | eslint.config.test.ts | 54201f5b1d925b3090596ad9a5408c092fb60da0b8f2a75c4b1c6de017da505e
+file stack:react-fsd | eslint.config.test.ts | kept
 file stack:react-fsd | src/shared/api/httpClient.test.ts | kept
 file stack:react-fsd | src/shared/api/httpClient.ts | kept
 file stack:react-fsd | tooling/agent-files/generate.test.ts | 2448375c56772d146ebddf51c296ec29476188c90e02f394957aec96acadc6b2
