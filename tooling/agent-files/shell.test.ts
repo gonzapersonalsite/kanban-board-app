@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { buildShell } from './shell.ts'
-import { SHELL_LOCALES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from './site.ts'
+import { buildShell, updateMeta } from './shell.ts'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from './site.ts'
 
 // The real template: a tag the shell writes cannot disappear from it unnoticed.
 const ROOT = join(import.meta.dirname, '..', '..')
@@ -12,15 +12,11 @@ const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0
 const metaContent = (html: string, attribute: 'name' | 'property', name: string): string[] =>
   [...html.matchAll(new RegExp(`<meta\\s+${attribute}="${name}"\\s+content="([^"]*)"`, 'g'))].map((match) => match[1])
 
-const linkHref = (html: string, rel: string, hreflang?: string): string[] => {
-  const pattern = hreflang
-    ? new RegExp(`<link\\s+rel="${rel}"\\s+hreflang="${hreflang}"\\s+href="([^"]*)"`, 'g')
-    : new RegExp(`<link\\s+rel="${rel}"\\s+href="([^"]*)"`, 'g')
-  return [...html.matchAll(pattern)].map((match) => match[1])
-}
+const linkHref = (html: string, rel: string): string[] =>
+  [...html.matchAll(new RegExp(`<link\\s+rel="${rel}"\\s+href="([^"]*)"`, 'g'))].map((match) => match[1])
 
 describe('buildShell', () => {
-  it('does_write_the_spanish_default_shell_and_prefixed_english_and_german_shells_from_site_ts', () => {
+  it('does_write_the_title_and_description_of_site_ts_when_index_html_holds_other_values', () => {
     const template = INDEX_HTML.replace(/<title>[^<]*<\/title>/, '<title>dev title</title>')
       .replace(/<p class="app-startup-brand">[^<]*<\/p>/, '<p class="app-startup-brand">dev brand</p>')
       .replace(
@@ -28,48 +24,25 @@ describe('buildShell', () => {
         '$1dev value"',
       )
 
-    const esShell = buildShell(template, 'es')
-    const enShell = buildShell(template, 'en')
-    const deShell = buildShell(template, 'de')
-    const esConfig = SHELL_LOCALES.find((shell) => shell.locale === 'es')!
-    const enConfig = SHELL_LOCALES.find((shell) => shell.locale === 'en')!
-    const deConfig = SHELL_LOCALES.find((shell) => shell.locale === 'de')!
+    const shell = buildShell(template)
 
-    expect(esShell).toContain('<html lang="es">')
-    expect(esShell.match(/<title>[^<]*<\/title>/g)).toEqual([`<title>${esConfig.title}</title>`])
-    expect(esShell).toContain(`<p class="app-startup-brand">${esConfig.title}</p>`)
-    expect(esShell).toContain(`<progress aria-label="${esConfig.loadingLabel}"></progress>`)
-    expect(metaContent(esShell, 'property', 'og:locale')).toEqual(['es_ES'])
-    expect(metaContent(esShell, 'property', 'og:title')).toEqual([esConfig.title])
-    expect(metaContent(esShell, 'name', 'description')).toEqual([esConfig.description])
-    expect(metaContent(esShell, 'property', 'og:description')).toEqual([esConfig.description])
-    expect(linkHref(esShell, 'canonical')).toEqual([`${SITE_URL}/`])
+    expect(shell.match(/<title>[^<]*<\/title>/g)).toEqual([`<title>${SITE_NAME}</title>`])
+    expect(shell.match(/<p class="app-startup-brand">[^<]*<\/p>/g)).toEqual([
+      `<p class="app-startup-brand">${SITE_NAME}</p>`,
+    ])
+    expect(metaContent(shell, 'property', 'og:title')).toEqual([SITE_NAME])
+    expect(metaContent(shell, 'name', 'description')).toEqual([SITE_DESCRIPTION])
+    expect(metaContent(shell, 'property', 'og:description')).toEqual([SITE_DESCRIPTION])
+  })
 
-    expect(enShell).toContain('<html lang="en">')
-    expect(enShell.match(/<title>[^<]*<\/title>/g)).toEqual([`<title>${SITE_NAME}</title>`])
-    expect(enShell).toContain(`<p class="app-startup-brand">${SITE_NAME}</p>`)
-    expect(enShell).toContain(`<progress aria-label="${enConfig.loadingLabel}"></progress>`)
-    expect(metaContent(enShell, 'property', 'og:locale')).toEqual(['en_US'])
-    expect(metaContent(enShell, 'property', 'og:title')).toEqual([SITE_NAME])
-    expect(metaContent(enShell, 'name', 'description')).toEqual([SITE_DESCRIPTION])
-    expect(metaContent(enShell, 'property', 'og:description')).toEqual([SITE_DESCRIPTION])
-    expect(metaContent(enShell, 'property', 'og:url')).toEqual([`${SITE_URL}/en`])
-    expect(linkHref(enShell, 'canonical')).toEqual([`${SITE_URL}/en`])
+  it('does_keep_an_accessible_indeterminate_startup_indicator_inside_root_when_the_shell_is_built', () => {
+    const shell = buildShell(INDEX_HTML)
+    const startup = /<div id="root">\s*<main class="app-startup">([\s\S]*?)<\/main>\s*<\/div>/.exec(shell)?.[1] ?? ''
+    const progress = /<progress\s+([^>]*)><\/progress>/.exec(startup)?.[1] ?? ''
 
-    expect(deShell).toContain('<html lang="de">')
-    expect(deShell.match(/<title>[^<]*<\/title>/g)).toEqual([`<title>${deConfig.title}</title>`])
-    expect(deShell).toContain(`<p class="app-startup-brand">${deConfig.title}</p>`)
-    expect(deShell).toContain(`<progress aria-label="${deConfig.loadingLabel}"></progress>`)
-    expect(metaContent(deShell, 'property', 'og:locale')).toEqual(['de_DE'])
-    expect(metaContent(deShell, 'property', 'og:url')).toEqual([`${SITE_URL}/de`])
-    expect(linkHref(deShell, 'canonical')).toEqual([`${SITE_URL}/de`])
-
-    for (const shell of [esShell, enShell, deShell]) {
-      expect(linkHref(shell, 'alternate', 'es')).toEqual([`${SITE_URL}/`])
-      expect(linkHref(shell, 'alternate', 'en')).toEqual([`${SITE_URL}/en`])
-      expect(linkHref(shell, 'alternate', 'de')).toEqual([`${SITE_URL}/de`])
-      expect(linkHref(shell, 'alternate', 'x-default')).toEqual([`${SITE_URL}/`])
-    }
+    expect(startup).toContain(`<p class="app-startup-brand">${SITE_NAME}</p>`)
+    expect(progress).toMatch(/aria-label="[^"]+"/)
+    expect(progress).not.toMatch(/\bvalue=/)
   })
 
   it('does_point_the_preview_at_absolute_addresses_of_the_site_when_index_html_names_root_relative_paths', () => {
@@ -79,6 +52,7 @@ describe('buildShell', () => {
 
     expect(imagePath.startsWith('/')).toBe(true)
     expect(metaContent(shell, 'property', 'og:url')).toEqual([`${SITE_URL}/`])
+    expect(linkHref(shell, 'canonical')).toEqual([`${SITE_URL}/`])
     expect(metaContent(shell, 'property', 'og:image')).toEqual([`${SITE_URL}${imagePath}`])
     expect(metaContent(shell, 'name', 'twitter:image')).toEqual([`${SITE_URL}${imagePath}`])
   })
@@ -140,5 +114,29 @@ describe('buildShell', () => {
     expect(buildWithoutBrand).toThrow(/expected exactly one \.app-startup-brand, found 0/)
     expect(buildWithoutProgress).toThrow(/expected exactly one startup <progress>, found 0/)
     expect(buildEmptyProgressLabel).toThrow(/startup <progress> must have a non-empty aria-label/)
+  })
+
+  it('does_apply_extension_options_for_localized_shells_and_custom_branding_without_patching', () => {
+    const svgBrandHtml = INDEX_HTML.replace(/<p class="app-startup-brand">[\s\S]*?<\/p>/, '<svg class="brand"></svg>')
+
+    const shell = buildShell(svgBrandHtml, {
+      siteName: 'Nombre EN',
+      siteDescription: 'Description EN',
+      canonicalPath: '/en/',
+      checkBrand: false,
+      extraShellEdits: [
+        (html) => html.replace(/<html lang="[^"]*">/, '<html lang="tlh">'),
+        updateMeta('property', 'og:title', (title) => `${title} & more`),
+      ],
+      transformShell: (html) => `${html}<!-- localized -->`,
+    })
+
+    expect(shell).toContain('<html lang="tlh">')
+    expect(shell).toContain('<svg class="brand"></svg>')
+    expect(shell).toContain('<title>Nombre EN</title>')
+    expect(metaContent(shell, 'name', 'description')).toEqual(['Description EN'])
+    expect(metaContent(shell, 'property', 'og:title')).toEqual(['Nombre EN &amp; more'])
+    expect(linkHref(shell, 'canonical')).toEqual([`${SITE_URL}/en/`])
+    expect(shell.endsWith('<!-- localized -->')).toBe(true)
   })
 })

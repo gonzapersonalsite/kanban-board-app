@@ -1,10 +1,11 @@
 import path from 'path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
+import { localizedShells } from './tooling/agent-files/localizedShells.ts'
 import { agentFilesPlugin } from './tooling/agent-files/vitePlugin.ts'
 
 export default defineConfig({
-  plugins: [react(), agentFilesPlugin()],
+  plugins: [react(), agentFilesPlugin(localizedShells)],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),

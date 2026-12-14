@@ -247,10 +247,14 @@ Convención; el lint solo impide que una capa use lo que tiene encima.
   y las direcciones absolutas de `index.html`, emite los shells localizados
   de inglés y alemán y emite llms.txt, robots.txt y
   sitemap.xml (el servidor de desarrollo sirve los mismos ficheros por
-  middleware). Los tests de `tooling/agent-files` cruzan cada valor con el
-  fichero real —el tipo y el tamaño declarados de la portada
-  `public/og-cover.png` incluidos— y comprueban que el plugin sigue cableado en
-  la configuración real: quitarlo de `vite.config.ts` los deja en rojo.
+  middleware). Lo que cambia con el idioma es del producto:
+  `tooling/agent-files/localizedShells.ts` lo escribe como opciones del
+  plugin (`shell` y `extraAssets`), que `vite.config.ts` le pasa, sin editar
+  las piezas que el plugin trae. Los tests de `tooling/agent-files` cruzan
+  cada valor con el fichero real —el tipo y el tamaño declarados de la portada
+  `public/og-cover.png` incluidos— y comprueban que el plugin y esas opciones
+  siguen cableados en la configuración real: quitarlos de `vite.config.ts` los
+  deja en rojo.
 
 ## Nombres
 
