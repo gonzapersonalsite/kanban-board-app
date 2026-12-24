@@ -1,9 +1,9 @@
 ESTADO DEL PROYECTO
 GENERADO por tools/board desde el repositorio. No editar a mano: se reescribe.
-board-fingerprint:660601be96d8ed8e — su contenido cambió por última vez el 2026-12-14.
+board-fingerprint:44a1169b473774da — su contenido cambió por última vez el 2026-12-24.
 Esto es un resumen derivado. Manda el documento o el registro, no este fichero.
 ------------------------------------------------------------------------------
-PUERTAS      8 de 8 en verde (sin cambios desde 2026-12-14)
+PUERTAS      8 de 8 en verde (sin cambios desde 2026-12-24)
 ORDEN F      F0 ✔ > F1 ✔ > F2 ✔
 ORDEN H      H0 ✔ > H1 ✔
 

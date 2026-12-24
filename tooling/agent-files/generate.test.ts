@@ -60,10 +60,10 @@ describe('buildAgentFiles', () => {
     expect(llms).toContain(`](${absoluteUrl('/')})`)
   })
 
-  it('does_credit_the_author_with_the_public_role_when_llms_txt_is_built', () => {
+  it('does_credit_the_author_with_the_full_name_and_the_public_role_when_llms_txt_is_built', () => {
     const llms = sourceOf('/llms.txt')
 
-    expect(llms).toContain('Gonzalo Martínez, Full Stack Developer.')
+    expect(llms).toContain('Gonzalo Martínez García, Full Stack Developer.')
     expect(llms).not.toMatch(/junior/i)
   })
 
