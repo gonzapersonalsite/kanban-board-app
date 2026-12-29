@@ -1,10 +1,9 @@
 ---
 title: Solo las rutas de la aplicación se reescriben, y cualquier otra dirección responde 404
-state: provisional
+state: confirmed
 date: 2026-12-29
 domain: localization
 phase: none
-criterion: Se confirma cuando el dueño relea la refutación con la web publicada delante, que responde 404 a una dirección que no existe y 200 a las de la aplicación.
 ---
 **Solo las rutas de la aplicación se reescriben, y cualquier otra dirección
 responde 404.** `vercel.json` reescribe las direcciones de `APP_ROUTE_PATHS`, en

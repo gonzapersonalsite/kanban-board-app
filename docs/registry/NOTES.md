@@ -1,7 +1,7 @@
 # Notas de desarrollo (índice)
 
 GENERADO por tools/board desde `docs/registry/deliveries/` y `docs/registry/lessons/`. No editar a mano: se reescribe.
-board-fingerprint:2f619693494a36ef — su contenido cambió por última vez el 2026-12-29.
+board-fingerprint:169c5b4209a65de0 — su contenido cambió por última vez el 2026-12-29.
 
 Cada entrega es un fichero `docs/registry/deliveries/<fecha>-<tema>.md` con lo que se hizo, cómo se
 verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<identidad>.md` y se cita como
@@ -9,8 +9,9 @@ verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<ide
 entregas dicen cómo llegó a estar así. Aquí van las más recientes de cada clase; todas,
 mes a mes, en su índice del mes.
 
-## Entregas (27; aquí las 20 más recientes)
+## Entregas (28; aquí las 20 más recientes)
 
+- 2026-12-29 `#2026-12-29-public-address-decisions-confirmed` El dueño confirma las tres decisiones de las direcciones públicas, ya servidas en producción
 - 2026-12-29 `#2026-12-29-public-addresses-for-search-engines` El sitio contesta 404 a lo que no existe, declara direcciones fijas y no salta al inglés
 - 2026-12-24 `#2026-12-24-full-name-in-agent-files` El llms.txt nombra al autor con su nombre completo
 - 2026-12-14 `#2026-12-14-coverage-provider-aligned-with-vitest` El proveedor de cobertura vuelve a la versión de Vitest
@@ -30,7 +31,6 @@ mes a mes, en su índice del mes.
 - 2026-11-22 `#2026-11-22-scaffold-upgrade-to-0-7-0` Actualización a agentic-scaffold 0.7.0 y lanzador containerizado
 - 2026-11-19 `#2026-11-19-scaffold-upgrade-to-0-6-0` Actualización a agentic-scaffold 0.6.0, migración del registro y parches de React
 - 2026-11-11 `#2026-11-11-scaffold-upgrade-to-0-4-0` Actualización a agentic-scaffold 0.4.0, con el tablero como página
-- 2026-10-30 `#2026-10-30-dependency-refresh` Actualización de dependencias y alineación del toolchain de pnpm
 
 ## Lecciones (8; aquí las 8 más recientes)
 
@@ -45,7 +45,7 @@ mes a mes, en su índice del mes.
 
 ## Por mes (4 índices)
 
-- `docs/registry/index/notes-2026-12.md` — 2026-12: 11 entregas, 1 lecciones
+- `docs/registry/index/notes-2026-12.md` — 2026-12: 12 entregas, 1 lecciones
 - `docs/registry/index/notes-2026-11.md` — 2026-11: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-10.md` — 2026-10: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-09.md` — 2026-09: 0 entregas, 7 lecciones

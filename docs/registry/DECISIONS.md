@@ -1,7 +1,7 @@
 # Registro de decisiones (índice)
 
 GENERADO por tools/board desde `docs/registry/decisions/`. No editar a mano: se reescribe.
-board-fingerprint:1d21a3acacabb29d — su contenido cambió por última vez el 2026-12-29.
+board-fingerprint:72d5952401b34485 — su contenido cambió por última vez el 2026-12-29.
 
 Cada decisión es un fichero `docs/registry/decisions/<identidad>.md` con su cabecera de campos y su
 texto; una cita `#<identidad>` resuelve abriendo ese fichero. Cómo se escribe una y cómo
@@ -19,16 +19,13 @@ estado, están en la página de su dominio.
 ## DEUDAS VIVAS (0)
 
 
-## PROVISIONALES (4)
+## PROVISIONALES (1)
 
-- `#every-view-names-the-entry-of-its-language` — Toda vista declara como dirección la entrada pública de su idioma (PROVISIONAL 2026-12-29) · none
-- `#the-browser-language-does-not-choose-the-language` — El idioma del navegador no decide en qué idioma se abre la aplicación (PROVISIONAL 2026-12-29) · none
-- `#unknown-addresses-answer-a-real-404` — Solo las rutas de la aplicación se reescriben, y cualquier otra dirección responde 404 (PROVISIONAL 2026-12-29) · none
 - `#robots-txt-skips-visitor-routes` — robots.txt pide a los rastreadores que se salten las direcciones por visitante (PROVISIONAL 2026-12-05) · none
 
-## EL RESTO (17), SOLO CONTADAS
+## EL RESTO (20), SOLO CONTADAS
 
-CONFIRMADAS 17 · DESCARTADAS 0
+CONFIRMADAS 20 · DESCARTADAS 0
 
 ## Por dominio (5 índices)
 

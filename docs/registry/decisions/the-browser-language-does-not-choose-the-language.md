@@ -1,10 +1,9 @@
 ---
 title: El idioma del navegador no decide en qué idioma se abre la aplicación
-state: provisional
+state: confirmed
 date: 2026-12-29
 domain: localization
 phase: none
-criterion: Se confirma cuando el dueño relea la refutación con la web publicada delante, donde la raíz se queda en español con un navegador en inglés.
 ---
 **El idioma del navegador no decide en qué idioma se abre la aplicación.** Sin
 `?lang=`, sin prefijo en la dirección y sin una elección guardada se abre en

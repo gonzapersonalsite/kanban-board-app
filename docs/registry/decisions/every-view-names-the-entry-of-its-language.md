@@ -1,10 +1,9 @@
 ---
 title: Toda vista declara como dirección la entrada pública de su idioma
-state: provisional
+state: confirmed
 date: 2026-12-29
 domain: localization
 phase: none
-criterion: Se confirma cuando el dueño relea la refutación con la web publicada delante, donde un tablero y un calendario declaran como canonical la entrada de su idioma.
 ---
 **Toda vista declara como dirección la entrada pública de su idioma.**
 `canonical` y `og:url` valen la raíz, `/en` o `/de` según el idioma activo, esté
