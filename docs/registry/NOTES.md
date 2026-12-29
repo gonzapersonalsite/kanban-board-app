@@ -1,7 +1,7 @@
 # Notas de desarrollo (índice)
 
 GENERADO por tools/board desde `docs/registry/deliveries/` y `docs/registry/lessons/`. No editar a mano: se reescribe.
-board-fingerprint:61e7c1e922b16536 — su contenido cambió por última vez el 2026-12-24.
+board-fingerprint:2f619693494a36ef — su contenido cambió por última vez el 2026-12-29.
 
 Cada entrega es un fichero `docs/registry/deliveries/<fecha>-<tema>.md` con lo que se hizo, cómo se
 verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<identidad>.md` y se cita como
@@ -9,8 +9,9 @@ verificó y qué costó; cada lección es un fichero `docs/registry/lessons/<ide
 entregas dicen cómo llegó a estar así. Aquí van las más recientes de cada clase; todas,
 mes a mes, en su índice del mes.
 
-## Entregas (26; aquí las 20 más recientes)
+## Entregas (27; aquí las 20 más recientes)
 
+- 2026-12-29 `#2026-12-29-public-addresses-for-search-engines` El sitio contesta 404 a lo que no existe, declara direcciones fijas y no salta al inglés
 - 2026-12-24 `#2026-12-24-full-name-in-agent-files` El llms.txt nombra al autor con su nombre completo
 - 2026-12-14 `#2026-12-14-coverage-provider-aligned-with-vitest` El proveedor de cobertura vuelve a la versión de Vitest
 - 2026-12-14 `#2026-12-14-node-types-aligned-with-the-node-24-runtime` Los tipos de Node vuelven a los del Node 24 que ejecuta el proyecto
@@ -30,7 +31,6 @@ mes a mes, en su índice del mes.
 - 2026-11-19 `#2026-11-19-scaffold-upgrade-to-0-6-0` Actualización a agentic-scaffold 0.6.0, migración del registro y parches de React
 - 2026-11-11 `#2026-11-11-scaffold-upgrade-to-0-4-0` Actualización a agentic-scaffold 0.4.0, con el tablero como página
 - 2026-10-30 `#2026-10-30-dependency-refresh` Actualización de dependencias y alineación del toolchain de pnpm
-- 2026-10-27 `#2026-10-27-public-role-in-agent-files` El llms.txt presenta al autor con su puesto público
 
 ## Lecciones (8; aquí las 8 más recientes)
 
@@ -45,7 +45,7 @@ mes a mes, en su índice del mes.
 
 ## Por mes (4 índices)
 
-- `docs/registry/index/notes-2026-12.md` — 2026-12: 10 entregas, 1 lecciones
+- `docs/registry/index/notes-2026-12.md` — 2026-12: 11 entregas, 1 lecciones
 - `docs/registry/index/notes-2026-11.md` — 2026-11: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-10.md` — 2026-10: 8 entregas, 0 lecciones
 - `docs/registry/index/notes-2026-09.md` — 2026-09: 0 entregas, 7 lecciones

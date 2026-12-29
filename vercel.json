@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/index.html",
@@ -66,16 +67,40 @@
   ],
   "rewrites": [
     {
-      "source": "/en/:path*",
+      "source": "/board/:boardId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/calendar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/calendar/:boardId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/board/:boardId",
       "destination": "/en/index.html"
     },
     {
-      "source": "/de/:path*",
+      "source": "/en/calendar",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/calendar/:boardId",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/de/board/:boardId",
       "destination": "/de/index.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/de/calendar",
+      "destination": "/de/index.html"
+    },
+    {
+      "source": "/de/calendar/:boardId",
+      "destination": "/de/index.html"
     }
   ]
 }

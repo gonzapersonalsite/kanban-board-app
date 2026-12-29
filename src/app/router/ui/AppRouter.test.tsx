@@ -93,7 +93,6 @@ describe('AppRouter', () => {
   })
 
   it('says_what_happened_in_the_language_of_the_interface_when_a_route_fails_to_render', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
     boardPage.failure = new Error('Invalid time value')
     resetPersistedKanbanStore(useKanbanStore.setState)
@@ -110,7 +109,6 @@ describe('AppRouter', () => {
   })
 
   it('keeps_the_message_of_a_failed_route_off_the_screen_and_leaves_it_in_the_console', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     boardPage.failure = new Error('Invalid time value')
     resetPersistedKanbanStore(useKanbanStore.setState)
@@ -127,8 +125,8 @@ describe('AppRouter', () => {
     expect(consoleError).toHaveBeenCalledWith('[RouteErrorBoundary]', boardPage.failure)
   })
 
-  it('redirects_root_to_the_spanish_active_board_route_by_default', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
+  it('redirects_root_to_the_spanish_board_route_when_nothing_is_saved_and_the_browser_speaks_english', async () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US')
     resetPersistedKanbanStore(useKanbanStore.setState)
     window.history.pushState({}, '', '/')
     vi.resetModules()
@@ -142,8 +140,8 @@ describe('AppRouter', () => {
     })
   })
 
-  it('redirects_root_to_the_prefixed_board_route_when_browser_language_is_english', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US')
+  it('redirects_root_to_the_prefixed_board_route_when_the_visitor_saved_english', async () => {
+    localStorage.setItem('i18n-locale', JSON.stringify({ state: { locale: 'en' }, version: 0 }))
     resetPersistedKanbanStore(useKanbanStore.setState)
     window.history.pushState({}, '', '/')
     vi.resetModules()
@@ -158,7 +156,6 @@ describe('AppRouter', () => {
   })
 
   it('redirects_calendar_root_to_the_active_board_calendar_route', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     resetPersistedKanbanStore(useKanbanStore.setState)
     window.history.pushState({}, '', '/calendar')
     vi.resetModules()
@@ -173,7 +170,6 @@ describe('AppRouter', () => {
   })
 
   it('redirects_prefixed_locale_roots_to_their_localized_board_and_calendar_routes', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     resetPersistedKanbanStore(useKanbanStore.setState)
     window.history.pushState({}, '', '/de/calendar')
     vi.resetModules()
@@ -186,8 +182,22 @@ describe('AppRouter', () => {
     })
   })
 
+  it.each(['/no-such-page', '/en/no-such-page', '/.well-known/ard.json', '/board', '/board/a/b'])(
+    'shows_the_not_found_page_at_%s_which_is_no_address_of_the_app',
+    async (address) => {
+      resetPersistedKanbanStore(useKanbanStore.setState)
+      window.history.pushState({}, '', address)
+      vi.resetModules()
+      const { AppRouter } = await import('./AppRouter')
+
+      render(<AppRouter />)
+
+      expect(await screen.findByText('Not Found Page')).toBeInTheDocument()
+      expect(window.location.pathname).toBe(address)
+    },
+  )
+
   it('syncs_store_with_a_valid_board_route', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     resetPersistedKanbanStore(useKanbanStore.setState)
     useKanbanStore.getState().addBoard('Secondary')
     const secondaryBoardId = useKanbanStore.getState().boards.find((board) => board.title === 'Secondary')!.id
@@ -204,7 +214,6 @@ describe('AppRouter', () => {
   })
 
   it('redirects_an_invalid_board_route_to_a_valid_fallback', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     resetPersistedKanbanStore(useKanbanStore.setState)
     window.history.pushState({}, '', '/board/missing-board')
     vi.resetModules()
@@ -218,7 +227,6 @@ describe('AppRouter', () => {
   })
 
   it('applies_lang_query_override_cleans_url_and_syncs_pathname_on_locale_changes', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     resetPersistedKanbanStore(useKanbanStore.setState)
     window.history.pushState({}, '', `/board/${BOARD_MAIN_ID}?lang=de`)
     vi.resetModules()
@@ -242,7 +250,6 @@ describe('AppRouter', () => {
   })
 
   it('replaces_the_initial_html_startup_indicator_when_react_mounts', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     resetPersistedKanbanStore(useKanbanStore.setState)
     window.history.pushState({}, '', `/board/${BOARD_MAIN_ID}`)
     vi.resetModules()
@@ -262,7 +269,6 @@ describe('AppRouter', () => {
   })
 
   it('renders_the_board_route_skeleton_on_board_routes_and_calendar_route_skeleton_on_calendar_routes_while_resolving', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     const { MemoryRouter } = await import('react-router-dom')
     const { BoardRouteSkeleton, CalendarRouteSkeleton, RouteContentFallback } = await import('./AppShellRoute')
 
@@ -289,7 +295,6 @@ describe('AppRouter', () => {
   })
 
   it('prefetches_only_the_calendar_route_when_its_link_gets_pointer_intent', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     const requestIdleCallback = vi.fn<(callback: IdleRequestCallback) => number>().mockImplementation((callback) => {
       callback({ didTimeout: false, timeRemaining: () => 50 })
       return 1
@@ -320,7 +325,6 @@ describe('AppRouter', () => {
   })
 
   it('prefetches_the_calendar_route_when_its_link_gets_keyboard_focus', async () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     resetPersistedKanbanStore(useKanbanStore.setState)
     window.history.pushState({}, '', `/board/${BOARD_MAIN_ID}`)
     vi.resetModules()
@@ -345,7 +349,6 @@ describe('AppRouter', () => {
     { condition: 'save_data', connection: { saveData: true } },
     { condition: 'a_slow_2g_connection', connection: { effectiveType: '2g' } },
   ])('does_not_prefetch_calendar_on_$condition', async ({ connection }) => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-ES')
     Object.defineProperty(navigator, 'connection', { configurable: true, value: connection })
     resetPersistedKanbanStore(useKanbanStore.setState)
     window.history.pushState({}, '', `/board/${BOARD_MAIN_ID}`)

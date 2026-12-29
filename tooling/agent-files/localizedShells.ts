@@ -1,3 +1,4 @@
+import { buildNotFoundPage } from '../notFoundPage.ts'
 import { buildShell, escapeHtml, updateMeta, type BuildShellOptions, type HtmlEdit } from './shell.ts'
 import { absoluteUrl, SHELL_LOCALES, type LocalizedShellConfig, type ShellLocale } from './site.ts'
 import type { AgentFilesPluginOptions } from './vitePlugin.ts'
@@ -68,13 +69,15 @@ export const buildLocalizedShell = (template: string, locale: ShellLocale): stri
   buildShell(template, shellOptions(getShellConfig(locale)))
 
 // What agentFilesPlugin takes in vite.config.ts: index.html is the Spanish shell, and each other
-// locale is one more file of the same build.
+// locale and the page of an unknown address are more files of the same build.
 export const localizedShells: AgentFilesPluginOptions = {
   shell: shellOptions(getShellConfig('es')),
-  extraAssets: ({ template }) =>
-    SHELL_LOCALES.filter((shell) => shell.fileName !== 'index.html').map((shell) => ({
+  extraAssets: ({ template, indexHtml }) => [
+    ...SHELL_LOCALES.filter((shell) => shell.fileName !== 'index.html').map((shell) => ({
       path: `/${shell.fileName}`,
       contentType: 'text/html; charset=utf-8',
       source: buildLocalizedShell(template, shell.locale),
     })),
+    buildNotFoundPage(indexHtml),
+  ],
 }

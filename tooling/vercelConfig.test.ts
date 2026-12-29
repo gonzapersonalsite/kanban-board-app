@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { APP_ROUTE_PATHS } from '../src/app/router/model/routePaths.ts'
+import { SHELL_LOCALES } from './agent-files/site.ts'
 import { routeSourceProblem } from './vercelRouteSource.ts'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -10,6 +12,7 @@ const config = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')) as {
     headers: { key: string; value: string }[]
   }[]
   rewrites: { source: string; destination: string }[]
+  trailingSlash?: boolean
 }
 
 const cacheControlFor = (source: string): string | undefined =>
@@ -25,6 +28,24 @@ describe('Vercel routes', () => {
       expect(routeSourceProblem(source)).toBeNull()
     },
   )
+
+  // Vercel answers with 404.html and HTTP 404 only what is neither a file nor a rewrite: a rewrite that covers more
+  // than the app gives an unknown address a 200, and an address of the app without its own is a 404 on a reload.
+  it('rewrites_each_address_of_the_app_to_the_shell_of_its_language_and_no_other_address', () => {
+    const addressesOfTheApp = SHELL_LOCALES.flatMap((shell) =>
+      APP_ROUTE_PATHS.map((path) => ({
+        source: `${shell.path === '/' ? '' : shell.path}/${path}`,
+        destination: `/${shell.fileName}`,
+      })),
+    )
+
+    expect(config.rewrites).toEqual(addressesOfTheApp)
+  })
+
+  // A source does not match the same address with a slash at the end, which the app does open.
+  it('sends_an_address_with_a_slash_at_the_end_to_the_one_without_it', () => {
+    expect(config.trailingSlash).toBe(false)
+  })
 })
 
 describe('Vercel cache headers', () => {

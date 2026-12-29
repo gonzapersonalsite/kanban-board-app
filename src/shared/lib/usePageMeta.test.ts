@@ -1,5 +1,6 @@
 import { renderHook } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, onTestFinished } from 'vitest'
+import { addShellAddressTags, readAddressTags, shellAddressTags } from '@/test/helpers/shellAddressTags'
 import { usePageMeta } from './usePageMeta'
 
 describe('usePageMeta', () => {
@@ -137,56 +138,24 @@ describe('usePageMeta', () => {
     meta.remove()
   })
 
-  it('updates_canonical_and_og_url_to_current_pathname_and_removes_canonical_on_noindex', () => {
-    const canonical = document.createElement('link')
-    canonical.setAttribute('rel', 'canonical')
-    canonical.setAttribute('href', 'https://kanban-board-app-kappa.vercel.app/')
-    document.head.appendChild(canonical)
-
-    const altEn = document.createElement('link')
-    altEn.setAttribute('rel', 'alternate')
-    altEn.setAttribute('hreflang', 'en')
-    altEn.setAttribute('href', 'https://kanban-board-app-kappa.vercel.app/en')
-    document.head.appendChild(altEn)
-
-    const ogUrl = document.createElement('meta')
-    ogUrl.setAttribute('property', 'og:url')
-    ogUrl.setAttribute('content', 'https://kanban-board-app-kappa.vercel.app/')
-    document.head.appendChild(ogUrl)
-
+  it('keeps_the_address_the_shell_names_on_a_view_with_an_address_of_its_own', () => {
+    onTestFinished(() => window.history.pushState({}, '', '/'))
+    addShellAddressTags('/en')
     window.history.pushState({}, '', '/en/calendar/board-1')
 
-    const { unmount } = renderHook(() => usePageMeta({ title: 'Calendar' }))
-    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      'https://kanban-board-app-kappa.vercel.app/en/calendar/board-1',
-    )
-    expect(document.querySelector('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
-      'href',
-      'https://kanban-board-app-kappa.vercel.app/en/calendar/board-1',
-    )
-    expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute(
-      'content',
-      'https://kanban-board-app-kappa.vercel.app/en/calendar/board-1',
-    )
+    renderHook(() => usePageMeta({ title: 'Calendar' }))
+
+    expect(readAddressTags()).toEqual(shellAddressTags('/en'))
+  })
+
+  it('names_no_address_while_the_view_asks_not_to_be_indexed', () => {
+    addShellAddressTags('/en')
+
+    const { unmount } = renderHook(() => usePageMeta({ title: '404', robots: 'noindex' }))
+    const whileShown = readAddressTags()
     unmount()
 
-    const { unmount: unmount404 } = renderHook(() => usePageMeta({ title: '404', robots: 'noindex' }))
-    expect(document.querySelector('link[rel="canonical"]')).toBeNull()
-    expect(document.querySelector('link[rel="alternate"][hreflang="en"]')).toBeNull()
-    expect(document.querySelector('meta[property="og:url"]')).toBeNull()
-    unmount404()
-
-    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      'https://kanban-board-app-kappa.vercel.app/',
-    )
-    expect(document.querySelector('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
-      'href',
-      'https://kanban-board-app-kappa.vercel.app/en',
-    )
-    window.history.pushState({}, '', '/')
-    document.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]').forEach((el) => el.remove())
-    ogUrl.remove()
+    expect(whileShown).toEqual([])
+    expect(readAddressTags()).toEqual(shellAddressTags('/en'))
   })
 })

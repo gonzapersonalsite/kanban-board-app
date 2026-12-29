@@ -1,5 +1,12 @@
-import { Suspense, lazy, useEffect, type ComponentType } from 'react'
-import { createBrowserRouter, Navigate, RouterProvider, useLocation, useRouteError } from 'react-router-dom'
+import { Suspense, lazy, useEffect, type ComponentType, type ReactElement } from 'react'
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+  useLocation,
+  useRouteError,
+  type RouteObject,
+} from 'react-router-dom'
 import { useKanbanStore } from '@/shared/api'
 import {
   PREFIXED_LOCALES,
@@ -11,6 +18,7 @@ import {
 } from '@/shared/i18n'
 import { buildBoardPath, resolveFallbackBoardId, type BoardViewRoute } from '@/entities/board'
 import { HomePage } from '@/pages/home'
+import { APP_ROUTE_PATHS, type AppRoutePath } from '../model/routePaths'
 import { useSyncBoardRoute } from '../model/useSyncBoardRoute'
 import { AppShellRoute, BoardRouteSkeleton, CalendarRouteSkeleton } from './AppShellRoute'
 import styles from './RouteErrorBoundary.module.css'
@@ -141,23 +149,18 @@ function CalendarPageRoute() {
   )
 }
 
-const boardRoutes = [
+const ROUTE_ELEMENTS: Record<AppRoutePath, ReactElement> = {
+  'board/:boardId': <BoardPageRoute />,
+  calendar: <ActiveBoardRedirect view="calendar" />,
+  'calendar/:boardId': <CalendarPageRoute />,
+}
+
+const boardRoutes: RouteObject[] = [
   {
     index: true,
     element: <ActiveBoardRedirect view="board" />,
   },
-  {
-    path: 'board/:boardId',
-    element: <BoardPageRoute />,
-  },
-  {
-    path: 'calendar',
-    element: <ActiveBoardRedirect view="calendar" />,
-  },
-  {
-    path: 'calendar/:boardId',
-    element: <CalendarPageRoute />,
-  },
+  ...APP_ROUTE_PATHS.map((path) => ({ path, element: ROUTE_ELEMENTS[path] })),
   {
     path: '*',
     element: <NotFoundPage />,

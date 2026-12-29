@@ -1,7 +1,7 @@
 # La interfaz: tablero, calendario, ajustes y créditos (índice)
 
 GENERADO por tools/board desde `docs/registry/decisions/` y `docs/registry/lessons/`. No editar a mano: se reescribe.
-board-fingerprint:8b43ba29443dcf40 — su contenido cambió por última vez el 2026-12-14.
+board-fingerprint:8b43ba29443dcf40 — su contenido cambió por última vez el 2026-12-29.
 
 Cada decisión y cada lección del dominio `interface`, por identidad; todas rigen hoy. Antes de tocar este
 sistema se consulta esta página. El índice principal es `docs/registry/DECISIONS.md`.

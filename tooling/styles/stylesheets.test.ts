@@ -71,6 +71,30 @@ function motionForEveryReader(css: string): string[] {
   )
 }
 
+// A box cannot scroll to what lies before its start, and that is where a centered content that does not fit begins.
+// `safe center` centers what fits and starts at the start what does not. One rule may make the box scroll and another
+// one center it, so the selector joins them.
+function startsOutOfReach(css: string): string[] {
+  const rules = [...withoutComments(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
+    selector: selector.trim().replace(/\s+/g, ' '),
+    body,
+  }))
+  const scrolling = new Set(
+    rules
+      .filter(({ body }) => /(?:^|;)\s*overflow(?:-[xy])?\s*:[^;]*\b(?:auto|scroll)\b/.test(body))
+      .map(({ selector }) => selector),
+  )
+
+  return rules
+    .filter(({ selector }) => scrolling.has(selector))
+    .flatMap(({ selector, body }) =>
+      [...body.matchAll(/(?:^|;)\s*((?:justify|align|place)-content)\s*:\s*([^;]+)/g)]
+        .map(([, property, value]) => ({ property, value: value.trim() }))
+        .filter(({ value }) => /\bcenter\b/.test(value) && !/\bsafe center\b/.test(value))
+        .map(({ property, value }) => `${selector} { ${property}: ${value} }`),
+    )
+}
+
 const globalStylesheet = () => withoutComments(readFileSync(join(SRC, 'app/styles/global.css'), 'utf8'))
 
 function declared(css: string, property: string): string[] {
@@ -123,6 +147,35 @@ describe('stylesheets of src', () => {
   it('does_keep_every_animation_and_every_movement_for_the_reader_who_did_not_ask_for_less_motion', () => {
     const offenders = stylesheets.flatMap((file) =>
       motionForEveryReader(readFileSync(join(SRC, file), 'utf8')).map((rule) => `${file}: ${rule}`),
+    )
+
+    expect(offenders).toEqual([])
+  })
+
+  it('does_tell_a_scrolling_box_that_hides_its_start_from_one_that_keeps_it_within_reach', () => {
+    const css = `
+      .a { overflow-y: auto; justify-content: center; }
+      .b { overflow: hidden auto; place-content: center; }
+      .c { overflow-y: auto; justify-content: safe center; }
+      .d { justify-content: center; }
+      .e { overflow: hidden; justify-content: center; }
+      /* .f { overflow: auto; justify-content: center; } */
+      @media (width < 40rem) { .g { overflow: scroll; align-content: unsafe center } }
+      .h { overflow-y: auto; }
+      @media (width < 40rem) { .h { justify-content: center; } }
+    `
+
+    expect(startsOutOfReach(css)).toEqual([
+      '.a { justify-content: center }',
+      '.b { place-content: center }',
+      '.g { align-content: unsafe center }',
+      '.h { justify-content: center }',
+    ])
+  })
+
+  it('does_keep_the_start_of_every_scrolling_box_within_reach_when_its_content_does_not_fit', () => {
+    const offenders = stylesheets.flatMap((file) =>
+      startsOutOfReach(readFileSync(join(SRC, file), 'utf8')).map((rule) => `${file}: ${rule}`),
     )
 
     expect(offenders).toEqual([])

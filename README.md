@@ -14,7 +14,7 @@ A Trello-style Kanban board built with React, TypeScript and Feature-Sliced Desi
 - **Cards**: title, description and optional due date, with overdue / due today / upcoming badges.
 - **Calendar view**: monthly calendar of the active board's cards by due date.
 - **Backup and restore**: export all boards to a versioned JSON file (download, or share where supported) and import it back after reviewing a summary.
-- **Languages**: Spanish (default at the root route), English (`/en`) and German (`/de`), detected from `?lang=`, URL prefix, saved preference or browser language and switchable at any time.
+- **Languages**: Spanish (default at the root route), English (`/en`) and German (`/de`), chosen by `?lang=`, the URL prefix or the saved preference, in that order, and switchable at any time. The browser language never redirects, so each language keeps its own address.
 - **Light and dark themes**, following the system preference by default.
 
 ## Stack
@@ -60,7 +60,7 @@ Feature-Sliced Design: `docs/ARCHITECTURE.md` rules the shape of the code and sa
 
 The [design guide](DESIGN.md) says who the interface is for, which visual and interaction decisions it has taken, where each one is made and how to check them in a browser.
 
-Crawlers do not run the app's JavaScript, so the build writes what they read: the social preview of `index.html` and the files for crawlers and AI agents (llms.txt, robots.txt, sitemap.xml), all from one source, `tooling/agent-files/site.ts`.
+Crawlers do not run the app's JavaScript, so the build writes what they read: the social preview of `index.html` and the files for crawlers and AI agents (llms.txt, robots.txt, sitemap.xml), all from one source, `tooling/agent-files/site.ts`. It also writes 404.html, which the host returns with HTTP 404 for any address that is not a route of the app.
 
 ## License
 

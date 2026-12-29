@@ -52,6 +52,13 @@ cualquier otra, y aquí queda la línea que la enuncia, con su cita.
   desplazamiento van dentro de `prefers-reduced-motion: no-preference`; fuera
   solo cambian colores, opacidades y sombras, y un test lo exige en todas las
   hojas (`#nothing-moves-for-a-reader-who-asked-for-less-motion`).
+- **Lo que no cabe en una caja que se desplaza empieza por su principio.** Una
+  caja así centra su contenido con `safe center`, que lo centra cuando cabe y,
+  cuando no, lo deja arriba: con `center` a secas el sobrante se reparte por los
+  dos lados, y al de arriba no llega ningún desplazamiento. Es lo que deja leer
+  el título de la página 404 en una pantalla baja
+  ([NotFoundPage.module.css](src/pages/not-found/ui/NotFoundPage.module.css)), y
+  un test lo exige en todas las hojas.
 - **Cada campo tiene nombre, y su error se le asocia con `aria-describedby`.**
   El diálogo de tarea lleva etiquetas visibles y los formularios de alta nombran
   su campo con `aria-label`. Los identificadores que unen un control con su
@@ -154,9 +161,10 @@ unión de cada campo con su etiqueta y su error, qué recibe el foco al abrir un
 diálogo y adónde vuelve al cerrarlo, cuándo sale un rótulo flotante, los textos
 en los tres idiomas, las fechas que entran, y en las hojas que ningún tamaño de
 letra va solo en píxeles, que nada se mueve fuera de
-`prefers-reduced-motion: no-preference` y los suelos de puntero; no comprueban
-el aspecto. Lo demás se mira en un navegador, con `./dev start` y la dirección
-que imprime:
+`prefers-reduced-motion: no-preference`, que ninguna caja que se desplaza
+esconde el principio de lo que centra y los suelos de puntero; no comprueban el
+aspecto. Lo demás se mira en un navegador, con `./dev start` y la dirección que
+imprime:
 
 - **Estados.** El tablero de ejemplo, un tablero recién creado con sus columnas
   vacías, los errores de los formularios de alta y del diálogo de tablero, el

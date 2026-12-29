@@ -245,8 +245,8 @@ Convención; el lint solo impide que una capa use lo que tiene encima.
   con su tipo, su tamaño y su texto alternativo; el plugin cableado en
   `vite.config.ts` reescribe en el build el título, la descripción, el idioma
   y las direcciones absolutas de `index.html`, emite los shells localizados
-  de inglés y alemán y emite llms.txt, robots.txt y
-  sitemap.xml (el servidor de desarrollo sirve los mismos ficheros por
+  de inglés y alemán y 404.html, y emite llms.txt, robots.txt y
+  sitemap.xml (el servidor de desarrollo sirve estos tres por
   middleware). Lo que cambia con el idioma es del producto:
   `tooling/agent-files/localizedShells.ts` lo escribe como opciones del
   plugin (`shell` y `extraAssets`), que `vite.config.ts` le pasa, sin editar
@@ -255,6 +255,24 @@ Convención; el lint solo impide que una capa use lo que tiene encima.
   `public/og-cover.png` incluidos— y comprueban que el plugin y esas opciones
   siguen cableados en la configuración real: quitarlos de `vite.config.ts` los
   deja en rojo.
+- **Una dirección que no es de la aplicación responde 404.** `APP_ROUTE_PATHS`
+  (`src/app/router/model/routePaths.ts`) enumera las que sí lo son, y de ahí
+  las toma el router; `vercel.json` reescribe esas mismas, en cada idioma, a su
+  shell, y lo demás lo contesta Vercel con 404.html, que escribe
+  `tooling/notFoundPage.ts`. La lista vive en dos sitios y
+  `tooling/vercelConfig.test.ts` cruza las dos copias: a una ruta nueva sin su
+  reescritura no se le nota nada en local, y en producción da 404 al recargar.
+- **Una vista declara como dirección la entrada pública de su idioma, nunca la
+  suya.** El build escribe `canonical`, `og:url` y los `hreflang` en cada shell,
+  y el store de i18n (`src/shared/i18n/model/store.ts`) lleva los dos primeros
+  al idioma activo. Dónde está decidido, esto y lo anterior, lo dice
+  `#localized-spanish-routes-and-shells`.
+- **`index.html` lleva la etiqueta que demuestra a Google Search Console de quién
+  es el sitio** (`google-site-verification`). Google la vuelve a buscar cada
+  cierto tiempo en el HTML que sirve la portada, y quitarla pierde la
+  verificación. Su valor es público, no un secreto, y
+  `tooling/agent-files/localizedShells.test.ts` lo exige tal cual en el shell de
+  la raíz.
 
 ## Nombres
 

@@ -83,14 +83,12 @@ export function resolveInitialLocale(
     search?: string
     pathname?: string
     persistedLocale?: string | null
-    browserLanguage?: string
   } = {},
 ): InitialLocaleResolution {
   const search = options.search ?? window.location.search
   const pathname = options.pathname ?? window.location.pathname
   const persistedLocale =
     options.persistedLocale !== undefined ? resolveSupportedLocale(options.persistedLocale) : readPersistedLocale()
-  const browserLanguage = options.browserLanguage ?? navigator.language
 
   const queryLocale = resolveSupportedLocale(new URLSearchParams(search).get('lang'))
   if (queryLocale) {
@@ -102,14 +100,9 @@ export function resolveInitialLocale(
     return { locale: pathLocale, persist: false }
   }
 
-  if (persistedLocale) {
-    return { locale: persistedLocale, persist: false }
-  }
-
-  return {
-    locale: resolveSupportedLocale(browserLanguage) ?? DEFAULT_LOCALE,
-    persist: false,
-  }
+  // The language of the browser is left out: a crawler that asks in English would never see the Spanish entry.
+  // #the-browser-language-does-not-choose-the-language
+  return { locale: persistedLocale ?? DEFAULT_LOCALE, persist: false }
 }
 
 const initialResolution = resolveInitialLocale()
@@ -172,27 +165,18 @@ function applyDocumentLanguage(locale: Locale): void {
   if (ogLocaleMeta) {
     ogLocaleMeta.setAttribute('content', OG_LOCALE_BY_LOCALE[effectiveLocale] ?? OG_LOCALE_BY_LOCALE[DEFAULT_LOCALE])
   }
+  applyDocumentAddress(effectiveLocale)
+}
+
+// A board exists only in the browser that made it, so no view has a public address of its own: they all name the entry
+// of their language. The build writes these tags; the dev server has none. #every-view-names-the-entry-of-its-language
+function applyDocumentAddress(locale: Locale): void {
   const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-  const currentHref = canonicalLink?.getAttribute('href')
-  if (canonicalLink && currentHref) {
-    try {
-      const nextUrl = new URL(localizePath(window.location.pathname, effectiveLocale), currentHref).toString()
-      canonicalLink.setAttribute('href', nextUrl)
-      const ogUrlMeta = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')
-      if (ogUrlMeta) {
-        ogUrlMeta.setAttribute('content', nextUrl)
-      }
-      document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((link) => {
-        const hreflang = link.getAttribute('hreflang')
-        if (!hreflang) return
-        const targetLocale =
-          hreflang === 'x-default' ? DEFAULT_LOCALE : (resolveSupportedLocale(hreflang) ?? DEFAULT_LOCALE)
-        link.setAttribute('href', new URL(localizePath(window.location.pathname, targetLocale), currentHref).toString())
-      })
-    } catch {
-      // Ignore relative or non-URL canonical hrefs in isolated test fixtures.
-    }
-  }
+  if (!canonicalLink) return
+
+  const entryUrl = new URL(localizePath('/', locale), canonicalLink.href).toString()
+  canonicalLink.setAttribute('href', entryUrl)
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', entryUrl)
 }
 
 applyDocumentLanguage(useI18nStore.getState().locale)

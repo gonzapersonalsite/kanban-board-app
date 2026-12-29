@@ -8,6 +8,7 @@ import {
   stripLocalePrefix,
   useI18nStore,
 } from '@/shared/i18n'
+import { addShellAddressTags, readAddressTags, shellAddressTags } from '@/test/helpers/shellAddressTags'
 
 describe('useI18nStore', () => {
   beforeEach(() => {
@@ -63,25 +64,18 @@ describe('useI18nStore', () => {
       expect(document.documentElement.lang).toBe('es')
     })
 
-    it('synchronizes_canonical_and_og_url_with_the_active_locale', () => {
-      const canonical = document.createElement('link')
-      canonical.setAttribute('rel', 'canonical')
-      canonical.setAttribute('href', 'https://kanban-board-app-kappa.vercel.app/')
-      const ogUrl = document.createElement('meta')
-      ogUrl.setAttribute('property', 'og:url')
-      ogUrl.setAttribute('content', 'https://kanban-board-app-kappa.vercel.app/')
-      document.head.append(canonical, ogUrl)
+    it.each([
+      ['es', '/'],
+      ['en', '/en'],
+      ['de', '/de'],
+    ])('names_the_public_entry_of_%s_as_the_address_of_a_board', (locale, entryPath) => {
+      window.history.pushState({}, '', '/board/board-1')
+      useI18nStore.getState().setLocale(locale === 'en' ? 'de' : 'en')
+      addShellAddressTags('/')
 
-      useI18nStore.getState().setLocale('de')
-      expect(canonical).toHaveAttribute('href', 'https://kanban-board-app-kappa.vercel.app/de')
-      expect(ogUrl).toHaveAttribute('content', 'https://kanban-board-app-kappa.vercel.app/de')
+      useI18nStore.getState().setLocale(locale)
 
-      useI18nStore.getState().setLocale('es')
-      expect(canonical).toHaveAttribute('href', 'https://kanban-board-app-kappa.vercel.app/')
-      expect(ogUrl).toHaveAttribute('content', 'https://kanban-board-app-kappa.vercel.app/')
-
-      canonical.remove()
-      ogUrl.remove()
+      expect(readAddressTags()).toEqual(shellAddressTags(entryPath))
     })
 
     it('applies_the_persisted_locale_when_the_app_starts', async () => {
@@ -116,37 +110,27 @@ describe('useI18nStore', () => {
       expect(freshStore.persist.hasHydrated()).toBe(true)
     })
 
-    it('detects_the_browser_language_when_nothing_is_stored', async () => {
-      vi.spyOn(navigator, 'language', 'get').mockReturnValue('de-DE')
-      document.documentElement.lang = 'es'
-      vi.resetModules()
+    it.each(['en-US', 'de-DE', 'fr-FR'])(
+      'starts_in_spanish_when_nothing_is_stored_and_the_browser_speaks_%s',
+      async (language) => {
+        vi.spyOn(navigator, 'language', 'get').mockReturnValue(language)
+        document.documentElement.lang = 'en'
+        vi.resetModules()
 
-      const { useI18nStore: freshStore } = await import('./store')
+        const { useI18nStore: freshStore } = await import('./store')
 
-      expect(freshStore.getState().locale).toBe('de')
-      expect(freshStore.getState().t('app.title')).toBe('Kanban-Board')
-      expect(document.documentElement.lang).toBe('de')
-    })
+        expect(freshStore.getState().locale).toBe('es')
+        expect(freshStore.getState().t('app.title')).toBe('Tablero Kanban')
+        expect(document.documentElement.lang).toBe('es')
+      },
+    )
 
-    it('falls_back_to_spanish_when_browser_language_is_unsupported', async () => {
-      vi.spyOn(navigator, 'language', 'get').mockReturnValue('fr-FR')
-      document.documentElement.lang = 'en'
-      vi.resetModules()
-
-      const { useI18nStore: freshStore } = await import('./store')
-
-      expect(freshStore.getState().locale).toBe('es')
-      expect(freshStore.getState().t('app.title')).toBe('Tablero Kanban')
-      expect(document.documentElement.lang).toBe('es')
-    })
-
-    it('resolves_locale_from_prefixed_pathname_over_stored_and_browser_locale', () => {
+    it('resolves_locale_from_prefixed_pathname_over_stored_locale', () => {
       expect(
         resolveInitialLocale({
           search: '',
           pathname: '/en/board/main',
           persistedLocale: 'es',
-          browserLanguage: 'es-ES',
         }),
       ).toEqual({ locale: 'en', persist: false })
 
@@ -155,7 +139,6 @@ describe('useI18nStore', () => {
           search: '',
           pathname: '/de/calendar/main',
           persistedLocale: 'es',
-          browserLanguage: 'es-ES',
         }),
       ).toEqual({ locale: 'de', persist: false })
     })
@@ -166,7 +149,6 @@ describe('useI18nStore', () => {
           search: '?lang=de',
           pathname: '/en/board/main',
           persistedLocale: 'es',
-          browserLanguage: 'es-ES',
         }),
       ).toEqual({ locale: 'de', persist: true })
     })

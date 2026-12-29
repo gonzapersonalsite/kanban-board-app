@@ -1,5 +1,8 @@
 import { useEffect } from 'react'
-import { DEFAULT_LOCALE, localizePath, resolveSupportedLocale } from '@/shared/i18n'
+
+// What the document says its address is. The i18n store keeps it, so a view only takes it away while it is on screen
+// and asks not to be indexed. #every-view-names-the-entry-of-its-language
+const ADDRESS_TAGS = 'link[rel="canonical"], link[rel="alternate"][hreflang], meta[property="og:url"]'
 
 export interface PageMetaOptions {
   title: string
@@ -14,72 +17,21 @@ export function usePageMeta({ title, description, robots }: PageMetaOptions) {
     const previousOgTitle = getMetaContent('og:title')
     const previousOgDescription = getMetaContent('og:description')
     const previousRobots = getMetaContent('robots')
-    const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    const previousCanonicalHref = canonicalLink?.getAttribute('href') ?? undefined
-    const previousOgUrl = getMetaContent('og:url')
-    const alternateLinks = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]'))
-    const previousAlternates = alternateLinks.map((link) => ({
-      hreflang: link.getAttribute('hreflang') ?? '',
-      href: link.getAttribute('href') ?? '',
-    }))
+    const hiddenAddressTags = robots?.includes('noindex') ? [...document.querySelectorAll(ADDRESS_TAGS)] : []
 
     document.title = title
     setMeta('description', description)
     setMeta('og:title', title)
     setMeta('og:description', description)
     setMeta('robots', robots)
-
-    if (robots?.includes('noindex')) {
-      canonicalLink?.remove()
-      alternateLinks.forEach((link) => link.remove())
-      document.querySelector('meta[property="og:url"]')?.remove()
-    } else if (canonicalLink && previousCanonicalHref) {
-      try {
-        const nextCanonical = new URL(window.location.pathname, previousCanonicalHref).toString()
-        canonicalLink.setAttribute('href', nextCanonical)
-        setMeta('og:url', nextCanonical)
-        alternateLinks.forEach((link) => {
-          const hreflang = link.getAttribute('hreflang')
-          if (!hreflang) return
-          const targetLocale =
-            hreflang === 'x-default' ? DEFAULT_LOCALE : (resolveSupportedLocale(hreflang) ?? DEFAULT_LOCALE)
-          link.setAttribute(
-            'href',
-            new URL(localizePath(window.location.pathname, targetLocale), previousCanonicalHref).toString(),
-          )
-        })
-      } catch {
-        // Ignore relative or non-URL canonical hrefs in isolated test fixtures.
-      }
-    }
+    hiddenAddressTags.forEach((tag) => tag.remove())
 
     return () => {
       document.title = previousTitle
       setMeta('description', previousDescription)
       setMeta('og:title', previousOgTitle ?? previousTitle)
       setMeta('og:description', previousOgDescription ?? previousDescription)
-      if (previousCanonicalHref !== undefined) {
-        let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-        if (!link) {
-          link = document.createElement('link')
-          link.setAttribute('rel', 'canonical')
-          document.head.appendChild(link)
-        }
-        link.setAttribute('href', previousCanonicalHref)
-      }
-      if (previousAlternates.length > 0) {
-        document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => link.remove())
-        previousAlternates.forEach(({ hreflang, href }) => {
-          const link = document.createElement('link')
-          link.setAttribute('rel', 'alternate')
-          link.setAttribute('hreflang', hreflang)
-          link.setAttribute('href', href)
-          document.head.appendChild(link)
-        })
-      }
-      if (previousOgUrl !== undefined) {
-        setMeta('og:url', previousOgUrl)
-      }
+      document.head.append(...hiddenAddressTags)
       if (robots !== undefined) {
         if (previousRobots === undefined) {
           document.querySelector('meta[name="robots"]')?.remove()

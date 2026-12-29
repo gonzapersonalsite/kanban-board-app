@@ -58,9 +58,9 @@ describe('sample board lifecycle', () => {
 
     const state = store.getState()
     expect(getSampleTexts(state)).toEqual({
-      board: 'My board',
-      firstColumn: 'To do',
-      firstTask: 'Plan the next sprint',
+      board: 'Mi tablero',
+      firstColumn: 'Por hacer',
+      firstTask: 'Planificar el próximo sprint',
     })
     expect(localStorage.getItem(KANBAN_STORAGE_KEY)).toBeNull()
   })
@@ -69,13 +69,13 @@ describe('sample board lifecycle', () => {
     const { useKanbanStore: store, useI18nStore: i18n } = await loadFreshStores()
     const before = store.getState()
 
-    i18n.getState().setLocale('es')
+    i18n.getState().setLocale('en')
 
     const after = store.getState()
     expect(getSampleTexts(after)).toEqual({
-      board: 'Mi tablero',
-      firstColumn: 'Por hacer',
-      firstTask: 'Planificar el próximo sprint',
+      board: 'My board',
+      firstColumn: 'To do',
+      firstTask: 'Plan the next sprint',
     })
     expect(after.activeBoardId).toBe(before.activeBoardId)
     expect(after.columnsByBoard[after.activeBoardId!].map((column) => column.id)).toEqual(
@@ -95,9 +95,9 @@ describe('sample board lifecycle', () => {
     const after = store.getState()
     const persisted = JSON.parse(localStorage.getItem(KANBAN_STORAGE_KEY)!)
     expect(getSampleTexts(after)).toEqual({
-      board: 'My board',
-      firstColumn: 'To do',
-      firstTask: 'Plan the next sprint',
+      board: 'Mi tablero',
+      firstColumn: 'Por hacer',
+      firstTask: 'Planificar el próximo sprint',
     })
     expect(after.tasksByBoard[after.activeBoardId!][firstColumnId].at(-1)?.title).toBe('My own task')
     expect(persisted.state.tasksByBoard).toEqual(after.tasksByBoard)
@@ -109,7 +109,7 @@ describe('sample board lifecycle', () => {
     localStorage.setItem(KANBAN_STORAGE_KEY, storedValue)
     const { useKanbanStore: store, useI18nStore: i18n } = await loadFreshStores()
 
-    i18n.getState().setLocale('es')
+    i18n.getState().setLocale('en')
 
     expect(pickPortableState(store.getState())).toEqual(userData)
     expect(localStorage.getItem(KANBAN_STORAGE_KEY)).toBe(storedValue)

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { build } from 'vite'
 import { describe, expect, it } from 'vitest'
+import { buildNotFoundPage } from '../notFoundPage.ts'
 import { buildLocalizedShell } from './localizedShells.ts'
 import { SHELL_LOCALES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from './site.ts'
 
@@ -95,6 +96,14 @@ describe('buildLocalizedShell', () => {
     }
   })
 
+  it('does_keep_the_tag_that_proves_to_search_console_who_owns_the_site_in_the_shell_of_the_root', () => {
+    const shell = buildLocalizedShell(INDEX_HTML, 'es')
+
+    expect(metaContent(shell, 'name', 'google-site-verification')).toEqual([
+      'FZCNMW3NoqWjWTIpKodOET-ZUl_Eo0czDqsafB9YJ-I',
+    ])
+  })
+
   it('does_refuse_the_template_when_the_language_or_the_startup_label_it_writes_is_missing', () => {
     const withoutLang = INDEX_HTML.replace(/<html\s+lang="[^"]*">/, '<html>')
     const withoutLocale = INDEX_HTML.replace(/<meta property="og:locale"[^>]*>/, '')
@@ -107,7 +116,7 @@ describe('buildLocalizedShell', () => {
   })
 
   it(
-    'does_emit_the_spanish_index_and_the_english_and_german_shells_when_the_app_is_built',
+    'does_emit_the_shell_of_each_language_and_the_page_of_an_unknown_address_when_the_app_is_built',
     async () => {
       const assets = await buildAssetsInMemory()
 
@@ -120,6 +129,7 @@ describe('buildLocalizedShell', () => {
       expect(linkHref(index, 'canonical')).toEqual([`${SITE_URL}/`])
       expect(linkHref(enIndex, 'canonical')).toEqual([`${SITE_URL}/en`])
       expect(linkHref(deIndex, 'canonical')).toEqual([`${SITE_URL}/de`])
+      expect(assets.get('404.html')).toBe(buildNotFoundPage(index).source)
     },
     VITE_TIMEOUT_MS,
   )
